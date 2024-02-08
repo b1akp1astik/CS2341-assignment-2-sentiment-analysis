@@ -27,19 +27,19 @@ public:
      **/
 
     DSString::DSString()
-        : data{nullptr}, len{0}
     {
         data = new char[0];
         data[0]='\0';
+        len = 0;
     }
+
     DSString::DSString(const char *newString)
         : data{nullptr}, len{0}
     { //hello 0h 1e 2l 3l 4o
         while (newString[len] != '\0'){
             len++;
         }
-        len++;
-        data = new char[len];
+        data = new char[len + 1];
         for (size_t i = 0; i < len; i++){
             data[i] = newString[i];
         }
@@ -53,38 +53,58 @@ public:
     DSString::DSString(const DSString &rhs)
         : len {rhs.len}, data {nullptr}
     {    
-        data = new char[len];
+        data = new char[len+1];
         for (size_t i = 0; i < len; i++){
             data[i] = rhs.data[i];
         }
+        data[len] = '\0';
         
 
     }            // copy constructor
     DSString::~DSString(){
-
-    }                           // destructor
-    DSString DSString::&operator=(const DSString &rhs){
         delete[] data;
+    }                           // destructor
+    DSString& DSString::operator=(const DSString &rhs)
+    {
         len = rhs.len;
-
+        delete[] data;
+        data = new char[len+1];
+        for (size_t i = 0; i < len; i++){
+            data[i] = rhs.data[i];
+        }
+        data[len] = '\0';
+        return *this;
     } // assignment operator
 
     // you can also implement the move versions for the big 5 (C+11)
 
     size_t DSString::length() const // returns the length of the string
     {
-        return len;
+        return this->len;
     }
 
-    char DSString::&operator[](size_t){
-
+    char& DSString::operator[](size_t index){
+        return this->data[index];
     } // returns a reference to the character at the given index
 
     /**
      * Overloaded operator+ which appends the string in the argument to this string
      */
-    DSString DSString::operator+(const DSString &) const
+    DSString DSString::operator+(const DSString &rhs) const
     {
+        size_t newLen = len + rhs.len;
+        char added[newLen+1];
+        for(size_t i = 0; i<len;i++){
+            added[i] = data[i];
+        }
+        for(size_t i = 0; i<rhs.len;i++){
+            added[i+len] = rhs.data[i];
+        }
+        added[newLen] = '\0';
+
+        return added;
+        //new DSString with full length
+        //put in left plus right chars
 
     }
 
@@ -92,14 +112,25 @@ public:
      * Standard relational operators to compare and order your strings.
      * Feel free to add additional.
      **/
-    bool DSString::operator==(const DSString &) const
+    bool DSString::operator==(const DSString &rhs) const
     {
+        if(len != rhs.len){
+            return false;
+        }
+        for (size_t i = 0; i < len; i++){
+            if(data[i] != rhs.data[i]){
+                return false;
+            }
+        }
+        return true;
 
     }
 
-    bool DSString::operator<(const DSString &) const
+    bool DSString::operator<(const DSString &rhs) const
     {
-
+        //alphabetical less than
+        //a<z
+        //shorter<longer
     }
 
     /**
@@ -127,7 +158,7 @@ public:
     }
 
     /**
-     * the c_str function returns a pointer a null-terminated c-string holding the
+     * the c_str function returns a pointer to a null-terminated c-string holding the
      * contents of this object. Since data already has a `\0`
      * at the end of the string in DSString so you can just return a pointer to data.
      **/
