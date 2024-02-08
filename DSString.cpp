@@ -15,23 +15,49 @@
  * but your class should store its length in a member variable. Do not use c-string functions
  * from <string.h> or <cstring> other than for conversion from a c-string.
  */
+/*private:
+    char *data; // a pointer to a character array containing the string with a `\0` terminator
+    size_t len; // the length of the string (without the terminator)
+    // Note: we keep the terminator only so we can return a c-string version in function c_str().
+
+public:
     /**
      * Make sure you implement the rule-of-three and use proper memory management.
      * To help you get started, you can implement the following:
      **/
 
-    DSString::DSString(){
-        data = new char;
-        len = 0;
-    }
-    DSString::DSString(const char *newString){
+    DSString::DSString()
+        : data{nullptr}, len{0}
+    {
         data = new char[0];
+        data[0]='\0';
+    }
+    DSString::DSString(const char *newString)
+        : data{nullptr}, len{0}
+    { //hello 0h 1e 2l 3l 4o
+        while (newString[len] != '\0'){
+            len++;
+        }
+        len++;
+        data = new char[len];
+        for (size_t i = 0; i < len; i++){
+            data[i] = newString[i];
+        }
+        data[len] = '\0';
+
 
     } // constructor that converts a cstring
     // you can also provide  DSString(const std::string &); for std::string
 
     // Rule of three is needed if dynamic memory allocation is used
-    DSString::DSString(const DSString &){
+    DSString::DSString(const DSString &rhs)
+        : len {rhs.len}, data {nullptr}
+    {    
+        data = new char[len];
+        for (size_t i = 0; i < len; i++){
+            data[i] = rhs.data[i];
+        }
+        
 
     }            // copy constructor
     DSString::~DSString(){
@@ -47,7 +73,7 @@
 
     size_t DSString::length() const // returns the length of the string
     {
-
+        return len;
     }
 
     char DSString::&operator[](size_t){
