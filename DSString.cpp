@@ -21,10 +21,12 @@
      **/
 
     DSString::DSString(){
-        data = new DSString("");
+        data = new char;
+        len = 0;
     }
     DSString::DSString(const char *newString){
-        data = new DSString(newString);
+        data = new char[0];
+
     } // constructor that converts a cstring
     // you can also provide  DSString(const std::string &); for std::string
 
@@ -35,7 +37,9 @@
     DSString::~DSString(){
 
     }                           // destructor
-    DSString DSString::&operator=(const DSString &){
+    DSString DSString::&operator=(const DSString &rhs){
+        delete[] data;
+        len = rhs.len;
 
     } // assignment operator
 
