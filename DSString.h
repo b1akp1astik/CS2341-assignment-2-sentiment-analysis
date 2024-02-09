@@ -77,6 +77,7 @@ public:
     char *c_str() const;
 
     // a conversion to std::string would also be nice: string string() const;
+    std::string string() const;
 
     /**
      * Overloaded stream insertion operator to print the contents of this

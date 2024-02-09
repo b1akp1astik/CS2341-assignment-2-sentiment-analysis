@@ -14,14 +14,7 @@
  * a dynamically allocated char array. Note that c-strings use `\0` as a terminator symbol
  * but your class should store its length in a member variable. Do not use c-string functions
  * from <string.h> or <cstring> other than for conversion from a c-string.
- */
-/*private:
-    char *data; // a pointer to a character array containing the string with a `\0` terminator
-    size_t len; // the length of the string (without the terminator)
-    // Note: we keep the terminator only so we can return a c-string version in function c_str().
-
-public:
-    /**
+ 
      * Make sure you implement the rule-of-three and use proper memory management.
      * To help you get started, you can implement the following:
      **/
@@ -80,11 +73,11 @@ public:
 
     size_t DSString::length() const // returns the length of the string
     {
-        return this->len;
+        return len;
     }
 
     char& DSString::operator[](size_t index){
-        return this->data[index];
+        return data[index];
     } // returns a reference to the character at the given index
 
     /**
@@ -152,6 +145,14 @@ public:
      **/
     DSString DSString::substring(size_t start, size_t numChars) const
     {
+        size_t newLen = numChars;
+        char subStr[newLen+1];
+        for(size_t i = start; i<=numChars;i++){
+            subStr[i-start] = data[i];
+        }
+        subStr[newLen] = '\0';
+
+        return subStr;
 
     }
 
@@ -162,6 +163,13 @@ public:
      */
     DSString DSString::toLower() const // look at the ASCII table for this!
     {
+        DSString lowerCase(*this);
+        for(size_t i = 0;i<len;i++){
+            if(lowerCase[i] >= 65 && lowerCase[i] <= 90){
+                lowerCase[i] + 32;
+            }
+        }
+        return lowerCase;
 
     }
 
@@ -172,10 +180,21 @@ public:
      **/
     char* DSString::c_str() const
     {
-
+        return this->data;
     }
 
     // a conversion to std::string would also be nice: string string() const;
+    std::string DSString::string() const
+    {
+        std::string s = "";
+        
+        for(size_t i = 0; i<len;i++){
+            s + data[i];
+        }
+
+        return s;
+
+    }
 
     /**
      * Overloaded stream insertion operator to print the contents of this
@@ -183,8 +202,11 @@ public:
      * This operator needs to be implemented outside of the class as
      * a friend because it operates on the stream and not the DSString object.
      **/
-    friend std::ostream &operator<<(std::ostream &, const DSString &){
-
+    std::ostream& operator<<(std::ostream &output, const DSString &rhs){
+        for(size_t i = 0; i<rhs.length(); i++){
+             output << rhs.data[i];
+        }
+        return output;
     }
 
     // You are free to add more functionality to the class.  For example,
