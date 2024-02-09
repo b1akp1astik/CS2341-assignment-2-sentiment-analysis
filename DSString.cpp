@@ -20,10 +20,8 @@
      **/
 
     DSString::DSString()
+        : data{nullptr}, len{0}
     {
-        data = new char[0];
-        data[0]='\0';
-        len = 0;
     }
 
     DSString::DSString(const char *newString)
@@ -145,14 +143,20 @@
      **/
     DSString DSString::substring(size_t start, size_t numChars) const
     {
-        size_t newLen = numChars;
-        char subStr[newLen+1];
-        for(size_t i = start; i<=numChars;i++){
-            subStr[i-start] = data[i];
+        if(start > len){
+            return DSString();
         }
-        subStr[newLen] = '\0';
-
-        return subStr;
+        if ((start+numChars)>len){
+            numChars=len-start;
+        }
+        char* subStr = new char[numChars + 1];
+        for(size_t i=0; i<numChars;i++){
+            subStr[i] = data[i+start];
+        }
+        subStr[numChars] = '\0';
+        DSString sub(subStr);
+        delete[] subStr;
+        return sub;
 
     }
 
