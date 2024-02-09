@@ -35,7 +35,7 @@ public:
 
     DSString::DSString(const char *newString)
         : data{nullptr}, len{0}
-    { //hello 0h 1e 2l 3l 4o
+    {
         while (newString[len] != '\0'){
             len++;
         }
@@ -130,7 +130,15 @@ public:
     {
         //alphabetical less than
         //a<z
+        size_t index;
+        if(this->len < rhs.len){index = this->len;}
+        else{index = rhs.len;}
+        for(size_t i = 0; i<index; i++){
+            if(this->data[i]<rhs.data[i]){return true;}
+            else if(this->data[i]>rhs.data[i]){return false;}
+        }
         //shorter<longer
+        return this->len < rhs.len;
     }
 
     /**
@@ -162,7 +170,7 @@ public:
      * contents of this object. Since data already has a `\0`
      * at the end of the string in DSString so you can just return a pointer to data.
      **/
-    char DSString::*c_str() const
+    char* DSString::c_str() const
     {
 
     }
