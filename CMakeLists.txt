@@ -18,7 +18,7 @@ set(CMAKE_CXX_STANDARD 17)
 set (input01 "data/train_dataset_20k.csv")
 set (input02 "data/test_dataset_10k.csv")
 set (input03 "data/test_dataset_sentiment_10k.csv")
-set (input04 "data/stuff.txt")# added for test
+set (input04 "data/test.txt")# added for test
 
 
 ##########################################

@@ -229,3 +229,17 @@
     // you may want to add a find(...) function that will search for a
     // substring within a string or a function that breaks a string into words.
     // You will need a split or tokenize function.
+
+    DSString DSString::tokenize(char delimiter) const
+    {
+        size_t i = 0;
+        while (this->data[i] != delimiter)
+        {
+            i++;
+        }
+
+        DSString token;
+        token = this->substring(0,i);
+        return token;
+        
+    }

@@ -89,7 +89,7 @@ int main()
     std::string fileName;
     std::vector<DSString> fileInput;
 
-    fileName = "data/stuff.txt";
+    fileName = "data/test.txt";
 
 //opens external file to input stream
     in.open(fileName);
@@ -112,6 +112,11 @@ int main()
     for(size_t i = 0; i < fileInput.size(); i++){
         std::cout << fileInput.at(i) << "\n";
     }
+
+    //testing tokenize function
+    DSString token = fileInput.at(0).tokenize(',');
+    std::cout << token << " came from: " << fileInput[0] << "\n";
+
 
 
 
