@@ -50,6 +50,7 @@ public:
      * Feel free to add additional.
      **/
     bool operator==(const DSString &) const;
+    bool operator!=(const DSString &) const;
     bool operator<(const DSString &) const;
 
     /**

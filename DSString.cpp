@@ -129,6 +129,20 @@
 
     }
 
+    bool DSString::operator!=(const DSString &rhs) const
+    {
+        if(len != rhs.len){
+            return true;
+        }
+        for (size_t i = 0; i < len; i++){
+            if(data[i] != rhs.data[i]){
+                return true;
+            }
+        }
+        return false;
+
+    }
+
     bool DSString::operator<(const DSString &rhs) const
     {
         //alphabetical less than

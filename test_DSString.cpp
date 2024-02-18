@@ -118,6 +118,16 @@ int main()
     std::cout << token << " came from: " << fileInput[0] << "\n";
 
 
+    DSString x = "x";
+    DSString y = "y";
+
+    std::cout << "x is " << x << " and y is " << y << "/n";
+    std::cout << x << " == " << y << " is " << (x==y) << "/n";
+    
+    std::cout << "x is " << x << " and y is " << y << "/n";
+    std::cout << x << " != " << y << " is " << (x!=y) << "/n";
+
+
 
 
 
