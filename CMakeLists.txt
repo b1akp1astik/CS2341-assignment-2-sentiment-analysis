@@ -18,11 +18,13 @@ set(CMAKE_CXX_STANDARD 17)
 set (input01 "data/train_dataset_20k.csv")
 set (input02 "data/test_dataset_10k.csv")
 set (input03 "data/test_dataset_sentiment_10k.csv")
+set (input04 "data/stuff.txt")# added for test
+
 
 ##########################################
 
 # Copy data files to build dir
-foreach(file IN LISTS input01 input02 input03)
+foreach(file IN LISTS input01 input02 input03 input04)#added input04 for test
     configure_file(${file} ${file} COPYONLY)
 endforeach()
 

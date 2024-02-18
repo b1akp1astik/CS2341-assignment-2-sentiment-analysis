@@ -1,8 +1,13 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <fstream>
+#include <string>
+#include <vector>
 
 #include "DSString.h"
+
+using namespace std;
 
 /* TODO: This file is a start to test your DSString class. Add more tests and add code to check if the results are correct. */
 
@@ -56,6 +61,60 @@ int main()
     // the data structure is sorted. Now we can do more efficient search using STL binary search
     std::cout << "found ddd: " << binary_search(strings.begin(), strings.end(), DSString("ddd")) << "\n";
     std::cout << "found z: " << binary_search(strings.begin(), strings.end(), DSString("z")) << "\n";
+
+
+    // test c_str function
+    DSString s = "I will be a char";
+    char* charTest;
+    charTest = s.c_str();
+    std::cout << "DSString: " << s << " is the same as char*: " << charTest << "\n";
+
+    // test string function
+    myString = "I will be a string";
+    std::string str;
+    str = myString.string();
+    std::cout << "DSString: " << myString << " is the same as standard string: " << str << "\n";
+
+    //test string constructor
+    std::string stdString = "I used to be a standard string";
+    DSString stringTest(stdString);
+
+    std::cout << "Printing a standard string: " << stdString << "\n";
+    std::cout << "Printing a DSString: " << stringTest << "\n";
+
+
+//create variables to test i/o
+    std::ifstream in;
+    std::string row;
+    std::string fileName;
+    std::vector<DSString> fileInput;
+
+    fileName = "data/stuff.txt";
+
+//opens external file to input stream
+    in.open(fileName);
+
+//checks if file opened succesffully
+    if(!in.is_open()) {
+        std::cout << "Error reading file\n";
+        return 1;
+    }
+
+//saves input file line by line to string row and converts to DSString vector
+    while(getline(in, row)){
+        fileInput.push_back(row);
+    }
+
+//closes input file
+    in.close();
+
+//prints DSString of input file
+    for(size_t i = 0; i < fileInput.size(); i++){
+        std::cout << fileInput.at(i) << "\n";
+    }
+
+
+
 
     return 0;
 }

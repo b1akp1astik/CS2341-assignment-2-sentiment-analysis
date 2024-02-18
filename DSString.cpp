@@ -39,6 +39,18 @@
 
     } // constructor that converts a cstring
     // you can also provide  DSString(const std::string &); for std::string
+    DSString::DSString(const std::string &standString)
+        :len {0}, data {nullptr}
+        {
+            while (standString[len] != '\0'){
+            len++;
+            }
+            data = new char[len + 1];
+            for (size_t i = 0; i < len; i++){
+            data[i] = standString[i];
+            }
+            data[len] = '\0';
+        }
 
     // Rule of three is needed if dynamic memory allocation is used
     DSString::DSString(const DSString &rhs)
@@ -193,7 +205,7 @@
         std::string s = "";
         
         for(size_t i = 0; i<len;i++){
-            s + data[i];
+            s += data[i];
         }
 
         return s;

@@ -22,9 +22,9 @@ void updateCount();
 
 void setLowerCase();
 
-size_t getCount();
+size_t getCount() const;
 
-DSString getWord();
+DSString getWord() const;
 
 };
 

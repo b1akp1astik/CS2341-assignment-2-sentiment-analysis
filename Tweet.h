@@ -6,16 +6,25 @@
 class Tweet
 {
 
-private:
-    DSString theWord; //a DSString containing word
-    size_t count;//times word appeared
-    size_t sentiment; //determined sentiment
+private: //contains full tweet data sentiment,id,Date,Query,User,Tweet
+    DSString sentiment;//tweets sentiment
+    DSString id;//tweets id
+    DSString date;//tweets Date
+    DSString query;//tweets Query
+    DSString user;//tweets User
+    DSString tweet;//the tweet
 
 public:
 
-
-
 //constructors and functions
+
+    Tweet();
+    Tweet(DSString); // constructor that takes a DSString
+
+    //big 3? copy constructor, destructor, = assignment operator
+    // you can also implement the move versions for the big 5 (C+11)
+
+    //getters/setters
 
 };
 
