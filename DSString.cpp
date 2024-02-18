@@ -262,16 +262,44 @@
     // substring within a string or a function that breaks a string into words.
     // You will need a split or tokenize function.
 
-    DSString DSString::tokenize(char delimiter) const
-    {
-        size_t i = 0;
-        while (this->data[i] != delimiter)
-        {
-            i++;
+    size_t DSString::find(DSString sub){
+        if((len == 0) && (sub.len == 0)){return 0;}
+        if(*this == sub){return 0;}
+        if ((sub.len > len) || sub.len == 0){
+            std::cout << sub << "Not found\n";
+            return len;
         }
+        for (size_t i = 0; i < len; i++){
+            if((i+sub.len) > len){break;}
+            if(data[i] == sub.data[0]){
+                for(size_t j = 0; j < sub.len; j++){
+                    if(data[i+j] != sub.data[j]){
+                        break;
+                    }
+                    else if((j==(sub.len-1)) && (data[i+j] == sub.data[j])){
+                        return i;
+                    }
+                }
+            }
+        }
+        std::cout << sub << "Not found\n";
+        return len;
+    }
 
+
+    DSString DSString::tokenize(DSString delimiter)
+    {
         DSString token;
-        token = this->substring(0,i);
+        size_t index;
+        if(tokenIndex>0){
+             token = this->substring(tokenIndex,len - tokenIndex);
+             index = token.find(delimiter);
+             token = token.substring(0,index);
+             return token;
+        }
+        index = find(delimiter);
+        token = this->substring(0,index);
+        tokenIndex = index+1;
         return token;
         
     }

@@ -17,6 +17,7 @@ private:
     char *data; // a pointer to a character array containing the string with a `\0` terminator
     size_t len; // the length of the string (without the terminator)
     // Note: we keep the terminator only so we can return a c-string version in function c_str().
+    size_t tokenIndex = 0;
 
 public:
     /**
@@ -95,7 +96,8 @@ public:
     // substring within a string or a function that breaks a string into words.
     // You will need a split or tokenize function.
 
-    DSString tokenize(char) const;
+    size_t find(DSString);
+    DSString tokenize(DSString);
 };
 
 #endif
