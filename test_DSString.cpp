@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "DSString.h"
+#include "Tweet.h"
 
 using namespace std;
 
@@ -114,18 +115,38 @@ int main()
     }
 
     //testing tokenize function
-    DSString token = fileInput.at(0).tokenize(',');
-    std::cout << token << " came from: " << fileInput[0] << "\n";
+    // DSString token = fileInput.at(0).tokenize(',');
+    // std::cout << token << " came from: " << fileInput[0] << "\n";
 
 
     DSString x = "x";
     DSString y = "y";
 
-    std::cout << "x is " << x << " and y is " << y << "/n";
-    std::cout << x << " == " << y << " is " << (x==y) << "/n";
+    // std::cout << "x is " << x << " and y is " << y << "/n";
+    // std::cout << x << " == " << y << " is " << (x==y) << "/n";
     
-    std::cout << "x is " << x << " and y is " << y << "/n";
-    std::cout << x << " != " << y << " is " << (x!=y) << "/n";
+    // std::cout << "x is " << x << " and y is " << y << "/n";
+    //std::cout << x << " != " << y << " is " << (x!=y) << "/n";
+
+    // testing != function
+    bool tester;
+
+    tester = (x!=y);
+    cout << tester << "\n";
+    tester = (x==y);
+    cout << tester << "\n";
+    x = "y";
+    tester = (x!=y);
+    cout << tester << "\n";
+    tester = (x==y);
+    cout << tester << "\n";
+
+
+    //testing Tweet single parameter constructor
+   Tweet myTweet(fileInput.at(1));
+
+    
+    
 
 
 

@@ -143,6 +143,24 @@
 
     }
 
+    bool DSString::operator!=(const char *rhs) const
+    {  
+        size_t i =0;
+        while (rhs[i] != '\0'){
+            i++;
+        }
+        if(len != i){
+            return true;
+        }
+        for (i = 0; i < len; i++){
+            if(data[i] != rhs[i]){
+                return true;
+            }
+        }
+        return false;
+
+    }
+
     bool DSString::operator<(const DSString &rhs) const
     {
         //alphabetical less than
