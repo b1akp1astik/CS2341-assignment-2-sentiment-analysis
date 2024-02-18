@@ -29,8 +29,7 @@ public:
     DSString getID() const;
     DSString getTheTweet() const;
     // tokenizer and parser for organizing data
-    DSString tokenizeTweet(DSString);
-    DSString tweetParser(DSString,size_t);
+    void tokenizeTweet(DSString);
 
     //big 3? copy constructor, destructor, = assignment operator
     // you can also implement the move versions for the big 5 (C+11)

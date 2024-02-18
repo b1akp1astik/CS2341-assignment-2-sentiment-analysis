@@ -160,6 +160,10 @@ int main()
     DSString token2 = fileInput.at(0).tokenize(",");
     std::cout << token2 << " came from: " << fileInput[0] << "\n";
 
+    //testing tweet changes
+    Tweet aTweet = fileInput.at(1);
+    
+
    
 
     

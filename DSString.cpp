@@ -263,6 +263,7 @@
     // You will need a split or tokenize function.
 
     size_t DSString::find(DSString sub){
+        if(sub == "\0"){return len;}
         if((len == 0) && (sub.len == 0)){return 0;}
         if(*this == sub){return 0;}
         if ((sub.len > len) || sub.len == 0){
@@ -295,6 +296,7 @@
              token = this->substring(tokenIndex,len - tokenIndex);
              index = token.find(delimiter);
              token = token.substring(0,index);
+             tokenIndex += index+1;
              return token;
         }
         index = find(delimiter);
