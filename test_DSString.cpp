@@ -13,7 +13,7 @@ using namespace std;
 /* TODO: This file is a start to test your DSString class. Add more tests and add code to check if the results are correct. */
 
 int main()
-{  
+{
     DSString myString = "Hello, World!";
     std::cout << myString << "\n";
 
@@ -63,10 +63,9 @@ int main()
     std::cout << "found ddd: " << binary_search(strings.begin(), strings.end(), DSString("ddd")) << "\n";
     std::cout << "found z: " << binary_search(strings.begin(), strings.end(), DSString("z")) << "\n";
 
-
     // test c_str function
     DSString s = "I will be a char";
-    char* charTest;
+    char *charTest;
     charTest = s.c_str();
     std::cout << "DSString: " << s << " is the same as char*: " << charTest << "\n";
 
@@ -76,15 +75,14 @@ int main()
     str = myString.string();
     std::cout << "DSString: " << myString << " is the same as standard string: " << str << "\n";
 
-    //test string constructor
+    // test string constructor
     std::string stdString = "I used to be a standard string";
     DSString stringTest(stdString);
 
     std::cout << "Printing a standard string: " << stdString << "\n";
     std::cout << "Printing a DSString: " << stringTest << "\n";
 
-
-//create variables to test i/o
+    // create variables to test i/o
     std::ifstream in;
     std::string row;
     std::string fileName;
@@ -92,66 +90,67 @@ int main()
 
     fileName = "data/test.txt";
 
-//opens external file to input stream
+    // opens external file to input stream
     in.open(fileName);
 
-//checks if file opened succesffully
-    if(!in.is_open()) {
+    // checks if file opened succesffully
+    if (!in.is_open())
+    {
         std::cout << "Error reading file\n";
         return 1;
     }
-//saves input file line by line to string row and converts to DSString vector
-    while(getline(in, row)){
+    // saves input file line by line to string row and converts to DSString vector
+    while (getline(in, row))
+    {
         fileInput.push_back(row);
     }
 
-//closes input file
+    // closes input file
     in.close();
 
-//prints DSString of input file
-    for(size_t i = 0; i < fileInput.size(); i++){
+    // prints DSString of input file
+    for (size_t i = 0; i < fileInput.size(); i++)
+    {
         std::cout << fileInput.at(i) << "\n";
     }
 
-    //testing tokenize function
-    // DSString token = fileInput.at(0).tokenize(',');
-    // std::cout << token << " came from: " << fileInput[0] << "\n";
-
+    // testing tokenize function
+    //  DSString token = fileInput.at(0).tokenize(',');
+    //  std::cout << token << " came from: " << fileInput[0] << "\n";
 
     DSString x = "x";
     DSString y = "y";
 
     // std::cout << "x is " << x << " and y is " << y << "/n";
     // std::cout << x << " == " << y << " is " << (x==y) << "/n";
-    
+
     // std::cout << "x is " << x << " and y is " << y << "/n";
-    //std::cout << x << " != " << y << " is " << (x!=y) << "/n";
+    // std::cout << x << " != " << y << " is " << (x!=y) << "/n";
 
     // testing != function
     bool tester;
 
-    tester = (x!=y);
+    tester = (x != y);
     cout << tester << "\n";
-    tester = (x==y);
+    tester = (x == y);
     cout << tester << "\n";
     x = "y";
-    tester = (x!=y);
+    tester = (x != y);
     cout << tester << "\n";
-    tester = (x==y);
+    tester = (x == y);
     cout << tester << "\n";
 
+    //     //testing Tweet single parameter constructor
+    //    Tweet myTweet(fileInput.at(1));
 
-//     //testing Tweet single parameter constructor
-//    Tweet myTweet(fileInput.at(1));
+    //    Tweet meother(fileInput.at(3));
 
-//    Tweet meother(fileInput.at(3));
+    //    //testing vector of tweets
+    //    std::vector<Tweet> tweets;
 
-//    //testing vector of tweets
-//    std::vector<Tweet> tweets;
-
-//    for(size_t i = 0; i < fileInput.size(); i++){
-//     tweets.push_back(fileInput.at(i));
-//    }
+    //    for(size_t i = 0; i < fileInput.size(); i++){
+    //     tweets.push_back(fileInput.at(i));
+    //    }
 
     // //testnig updated tokenize and find functions
     // DSString token = fileInput.at(0).tokenize(",");
@@ -159,23 +158,14 @@ int main()
     // DSString token2 = fileInput.at(0).tokenize(",");
     // std::cout << token2 << " came from: " << fileInput[0] << "\n";
 
-    //testing tweet changes
+    // testing tweet changes
     std::vector<Tweet> tweetsList;
-    for(size_t i = 1; i < fileInput.size(); i++){
-    tweetsList.push_back(fileInput.at(i));
+    for (size_t i = 1; i < fileInput.size(); i++)
+    {
+        tweetsList.push_back(fileInput.at(i));
     }
 
     tweetsList.at(0).tokenizeWords();
-
-
-   
-
-    
-    
-
-
-
-
 
     return 0;
 }

@@ -7,20 +7,19 @@
 class Tweet
 {
 
-private: //contains full tweet data sentiment,id,Date,Query,User,Tweet
+private: // contains full tweet data sentiment,id,Date,Query,User,Tweet
     DSString tweetData;
-    DSString sentiment;//tweets sentiment
-    DSString id;//tweets id
-    DSString date;//tweets Date
-    DSString query;//tweets Query
-    DSString user;//tweets User
-    DSString theTweet;//the tweet
+    DSString sentiment; // tweets sentiment
+    DSString id;        // tweets id
+    DSString date;      // tweets Date
+    DSString query;     // tweets Query
+    DSString user;      // tweets User
+    DSString theTweet;  // the tweet
 
 public:
+    // constructors and functions
 
-//constructors and functions
-
-    Tweet(); // default constructor
+    Tweet();         // default constructor
     Tweet(DSString); // constructor that takes a DSString
     // setters
     void setTweetData(DSString);
@@ -31,12 +30,11 @@ public:
     DSString getTheTweet() const;
     // tokenizer and parser for organizing data
     void tokenizeTweet(DSString);
-    //word tokenize function
+    // word tokenize function
     void tokenizeWords();
 
-    //big 3? copy constructor, destructor, = assignment operator
-    // you can also implement the move versions for the big 5 (C+11)
-
+    // big 3? copy constructor, destructor, = assignment operator
+    //  you can also implement the move versions for the big 5 (C+11)
 };
 
 #endif

@@ -1,15 +1,16 @@
 #include "Tweet.h"
 
-//instructors and functions implemented
+// instructors and functions implemented
 
-//could be better to put the tokenizing in a function instead of constructor
+// could be better to put the tokenizing in a function instead of constructor
 
 Tweet::Tweet()
     : tweetData{""}, sentiment{""}, id{""}, date{""}, query{""}, user{""}, theTweet{""}
 {
 }
 
-Tweet::Tweet(DSString aTweet){
+Tweet::Tweet(DSString aTweet)
+{
     tweetData = aTweet;
     tokenizeTweet(tweetData);
     // size_t index;
@@ -30,7 +31,7 @@ Tweet::Tweet(DSString aTweet){
     // aTweet = tweetParser(aTweet,index);
     // date = aTweet.tokenize(',');
     // index = date.length() + 1;
-    
+
     // aTweet = tweetParser(aTweet,index);
     // query = aTweet.tokenize(',');
     // index = query.length() + 1;
@@ -41,31 +42,35 @@ Tweet::Tweet(DSString aTweet){
 
     // aTweet = tweetParser(aTweet,index);
     // theTweet = aTweet;
-
 }
 
-void Tweet::setTweetData(DSString aTweet){
+void Tweet::setTweetData(DSString aTweet)
+{
     tweetData = aTweet;
 }
 
-void Tweet::setSentiment(DSString theSentiment){
+void Tweet::setSentiment(DSString theSentiment)
+{
     sentiment = theSentiment;
 }
 
-//needs changes to work with updated tokenize function
-void Tweet::tokenizeTweet(DSString aTweet){
+// needs changes to work with updated tokenize function
+void Tweet::tokenizeTweet(DSString aTweet)
+{
 
     sentiment = aTweet.tokenize(",");
 
-    if((sentiment != "4") && (sentiment!="0")){
+    if ((sentiment != "4") && (sentiment != "0"))
+    {
         id = sentiment;
         sentiment = "";
     }
-    else{
-    id = aTweet.tokenize(",");
+    else
+    {
+        id = aTweet.tokenize(",");
     }
     date = aTweet.tokenize(",");
-    
+
     query = aTweet.tokenize(",");
 
     user = aTweet.tokenize(",");
@@ -73,15 +78,16 @@ void Tweet::tokenizeTweet(DSString aTweet){
     theTweet = aTweet.tokenize("\0");
 }
 
-void Tweet::tokenizeWords(){
+void Tweet::tokenizeWords()
+{
 
     std::vector<DSString> words;
 
     DSString text = theTweet;
     words.push_back(text.tokenize(" "));
-    while(words.at(words.size()-1) != "\0"){
+    while (words.at(words.size() - 1) != "\0")
+    {
         words.push_back(text.tokenize(" "));
     }
     words.pop_back();
 }
-
