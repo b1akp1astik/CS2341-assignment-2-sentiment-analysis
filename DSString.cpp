@@ -295,6 +295,7 @@
         if(tokenIndex>0){
              token = this->substring(tokenIndex,len - tokenIndex);
              index = token.find(delimiter);
+             if (index==len){return "\0";}
              token = token.substring(0,index);
              tokenIndex += index+1;
              return token;

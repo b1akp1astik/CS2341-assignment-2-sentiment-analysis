@@ -100,7 +100,6 @@ int main()
         std::cout << "Error reading file\n";
         return 1;
     }
-
 //saves input file line by line to string row and converts to DSString vector
     while(getline(in, row)){
         fileInput.push_back(row);
@@ -154,15 +153,20 @@ int main()
 //     tweets.push_back(fileInput.at(i));
 //    }
 
-    //testnig updated tokenize and find functions
-    DSString token = fileInput.at(0).tokenize(",");
-    std::cout << token << " came from: " << fileInput[0] << "\n";
-    DSString token2 = fileInput.at(0).tokenize(",");
-    std::cout << token2 << " came from: " << fileInput[0] << "\n";
+    // //testnig updated tokenize and find functions
+    // DSString token = fileInput.at(0).tokenize(",");
+    // std::cout << token << " came from: " << fileInput[0] << "\n";
+    // DSString token2 = fileInput.at(0).tokenize(",");
+    // std::cout << token2 << " came from: " << fileInput[0] << "\n";
 
     //testing tweet changes
-    Tweet aTweet = fileInput.at(1);
-    
+    std::vector<Tweet> tweetsList;
+    for(size_t i = 1; i < fileInput.size(); i++){
+    tweetsList.push_back(fileInput.at(i));
+    }
+
+    tweetsList.at(0).tokenizeWords();
+
 
    
 

@@ -73,3 +73,15 @@ void Tweet::tokenizeTweet(DSString aTweet){
     theTweet = aTweet.tokenize("\0");
 }
 
+void Tweet::tokenizeWords(){
+
+    std::vector<DSString> words;
+
+    DSString text = theTweet;
+    words.push_back(text.tokenize(" "));
+    while(words.at(words.size()-1) != "\0"){
+        words.push_back(text.tokenize(" "));
+    }
+    words.pop_back();
+}
+

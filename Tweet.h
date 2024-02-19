@@ -2,6 +2,7 @@
 #define TWEET_H
 
 #include "DSString.h"
+#include <vector>
 
 class Tweet
 {
@@ -30,6 +31,8 @@ public:
     DSString getTheTweet() const;
     // tokenizer and parser for organizing data
     void tokenizeTweet(DSString);
+    //word tokenize function
+    void tokenizeWords();
 
     //big 3? copy constructor, destructor, = assignment operator
     // you can also implement the move versions for the big 5 (C+11)
