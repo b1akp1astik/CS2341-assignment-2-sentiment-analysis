@@ -34,7 +34,7 @@ public:
     bool isGood() const;
     DSString getID() const;
     DSString getTheTweet() const;
-    DSString getWordAt(size_t) const;
+    DSString getWordAt(size_t);
     size_t getWordCount() const;
     // tokenizer and parser for organizing data
     void tokenizeTweet(DSString);

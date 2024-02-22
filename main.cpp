@@ -25,6 +25,6 @@ int main(int argc, char **argv)
     classifier.evaluatePredictions(argv[3], argv[4], argv[5]);
     }
     else{std::cout << "please enter command line arguments\n";}
-
+    std::cout << "Analysis complete." << std::endl;
     return 0;
 }

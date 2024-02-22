@@ -15,6 +15,7 @@ class SentimentClassifier
 {
 
 private:
+    std::vector<DSString> stopWords;
     std::vector<DSString> fileInput;
     std::vector<Tweet> tweets;
     std::vector<Tweet> truths;
@@ -40,6 +41,8 @@ public:
     void writeToFilePredictions(DSString);
 
     void writeToFileEvaluation(DSString, float);
+
+    void writeToFileTweetCheck();
 };
 
 #endif

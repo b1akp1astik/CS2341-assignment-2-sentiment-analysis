@@ -1,7 +1,30 @@
 #include "SentimentClassifier.h"
-
 SentimentClassifier::SentimentClassifier()
 {
+    std::ifstream in;
+    std::string row;
+    std::string file = "data/stopwords.txt";
+
+    // opens external file to input stream
+    in.open(file);
+
+    // checks if file opened succesffully
+    if (!in.is_open())
+    {
+        std::cout << "Error reading file\n";
+    }
+    // saves input file line by line to string row and converts to DSString vector
+    while (getline(in, row))
+    {
+        stopWords.push_back(row);
+    }
+
+    // closes input file
+    in.close();
+    // open stopwords file
+    // read each line as a DSString and place that DSString into the stopwords vector
+    // after reading the whole file, sort the stopwords vector
+    std::sort(stopWords.begin(), stopWords.end());
 }
 
 // TODO: implement ability to read input file, break into tweets then words, evaluate sentiment of words
@@ -43,11 +66,19 @@ void SentimentClassifier::train(DSString testFile)
         }
     }
 
+    
+    std::sort(words.begin(), words.end());
+    for (size_t i = 0; i < stopWords.size(); i++){
+        auto it = std::find(words.begin(), words.end(), stopWords.at(i));
+        if(it != words.end()){
+            words.erase(it);
+        }
+    }
+
     for (size_t i = 0; i < words.size(); i++)
-    {
+    { 
         words.at(i).setSentiment();
     }
-    std::sort(words.begin(), words.end());
     // std::cout << words.size() << std::endl;
 
     // std::ofstream out;
@@ -118,6 +149,7 @@ void SentimentClassifier::evaluatePredictions(DSString evalFile, DSString outFil
     }
     float accuracy = correctCounter / tweets.size();
     writeToFileEvaluation(outFile2, accuracy);
+    writeToFileTweetCheck();
 }
 
 void SentimentClassifier::createTweets()
@@ -202,6 +234,57 @@ void SentimentClassifier::writeToFileEvaluation(DSString fileName, float accurac
         if ((tweets.at(i).getID() == truths.at(i).getID()) && tweets.at(i).getSentiment() != truths.at(i).getSentiment())
         {
             out << tweets.at(i).getSentiment() << ", " << truths.at(i).getSentiment() << ", " << tweets.at(i).getID() << "\n";
+        }
+    }
+    out.close();
+}
+
+void SentimentClassifier::writeToFileTweetCheck()
+{
+    std::ofstream out;
+    std::string file = "data/TweetCheck.txt";
+
+    out.open(file);
+
+    if (!out.is_open())
+    {
+        std::cout << "Error opening file\n";
+    }
+
+    out << "My prediction,Truth,id,words,word values\n";
+    for (size_t i = 0; i < tweets.size(); i++)
+    {
+        if ((tweets.at(i) == truths.at(i)) && tweets.at(i).getSentiment() != truths.at(i).getSentiment())
+        {
+            out << tweets.at(i).getSentiment() << ", " << truths.at(i).getSentiment() << ", " << tweets.at(i).getID() << ", " << tweets.at(i).getTheTweet() << "\n";
+            out << "word data for: " << tweets.at(i).getWordCount() << "words: ";
+            for (size_t j = 0; j < tweets.at(i).getWordCount(); j++)
+            {
+                size_t index = 0;
+                // DSString search = tweets.at(i).getWordAt(j);
+                // std::sort(words.begin(), words.end());
+
+                Word searchTerm(tweets.at(i).getWordAt(j));
+                auto it = std::lower_bound(words.begin(), words.end(), searchTerm);
+                if (it != words.end() && *it == searchTerm)
+                {
+                    index = std::distance(words.begin(), it);
+                    out << words.at(index).getSentiment() << ", ";
+                }
+                else
+                {
+                    out << "noVal, ";
+                }
+
+                // if(binary_search(words.begin(), words.end(), Word(tweets.at(i).getWordAt(j)))){
+                // auto it = std::find(words.begin(), words.end(), tweets.at(i).getWordAt(j));
+                // index = std::distance(words.begin(), it);
+                // // if(words.at(index) == tweets.at(i).getWordAt(j)){
+                // out << words.at(index).getSentiment() << ", ";
+                // }
+                // else{out << "noVal, ";}
+            }
+            out << "\n";
         }
     }
     out.close();

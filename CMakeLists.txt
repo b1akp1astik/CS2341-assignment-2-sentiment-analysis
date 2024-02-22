@@ -19,12 +19,13 @@ set (input01 "data/train_dataset_20k.csv")
 set (input02 "data/test_dataset_10k.csv")
 set (input03 "data/test_dataset_sentiment_10k.csv")
 set (input04 "data/test.txt")# added for test
+set (input05 "data/stopwords.txt")
 
 
 ##########################################
 
 # Copy data files to build dir
-foreach(file IN LISTS input01 input02 input03 input04)#added input04 for test
+foreach(file IN LISTS input01 input02 input03 input04 input05)#added input04 for test
     configure_file(${file} ${file} COPYONLY)
 endforeach()
 

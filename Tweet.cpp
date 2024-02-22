@@ -88,7 +88,7 @@ DSString Tweet::getTheTweet() const
     return theTweet;
 }
 
-DSString Tweet::getWordAt(size_t index) const
+DSString Tweet::getWordAt(size_t index)
 {
     return words.at(index);
 }
