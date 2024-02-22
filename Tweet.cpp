@@ -12,6 +12,11 @@ Tweet::Tweet()
 Tweet::Tweet(DSString aTweet)
 {
     tweetData = aTweet;
+    if (tweetData.length() > 13)
+    {
+        sentiment = aTweet.tokenize(",");
+        id = aTweet.tokenize("\0");
+    }
     tokenizeTweet(tweetData);
     // size_t index;
 
@@ -61,8 +66,14 @@ DSString Tweet::getSentiment() const
 
 bool Tweet::isGood() const
 {
-    if(getSentiment() == "4"){return true;}
-    else{return false;}
+    if (getSentiment() == "4")
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 DSString Tweet::getID() const
