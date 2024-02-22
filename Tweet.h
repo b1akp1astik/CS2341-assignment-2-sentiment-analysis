@@ -9,12 +9,12 @@ class Tweet
 
 private: // contains full tweet data sentiment,id,Date,Query,User,Tweet
     DSString tweetData;
-    DSString sentiment; // tweets sentiment
-    DSString id;        // tweets id
-    DSString date;      // tweets Date
-    DSString query;     // tweets Query
-    DSString user;      // tweets User
-    DSString theTweet;  // the tweet
+    DSString sentiment;          // tweets sentiment
+    DSString id;                 // tweets id
+    DSString date;               // tweets Date
+    DSString query;              // tweets Query
+    DSString user;               // tweets User
+    DSString theTweet;           // the tweet
     std::vector<DSString> words; // vector of words
 
 public:
@@ -22,6 +22,10 @@ public:
 
     Tweet();         // default constructor
     Tweet(DSString); // constructor that takes a DSString
+    // operator overrides
+    bool operator==(const Tweet &) const;
+    bool operator!=(const Tweet &) const;
+    bool operator<(const Tweet &) const;
     // setters
     void setTweetData(DSString);
     void setSentiment(DSString);
