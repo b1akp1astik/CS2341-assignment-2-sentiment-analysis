@@ -17,10 +17,12 @@ int main(int argc, char **argv)
 
     if (argc > 1){
     classifier.train(argv[1]);
-    } else if (argc > 2){
+    }
+    if (argc > 2){
     classifier.predict(argv[2]);
-
-    classifier.evaluatePredictions();
+    }
+    if (argc > 3){
+    classifier.evaluatePredictions(argv[3], argv[4]);
     }
     else{std::cout << "please enter command line arguments\n";}
 

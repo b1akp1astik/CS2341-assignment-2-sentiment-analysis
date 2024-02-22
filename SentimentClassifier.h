@@ -17,7 +17,6 @@ private:
     std::vector<DSString> fileInput;
     std::vector<Tweet> tweets;
     std::vector<Word> words;
-    std::vector<DSString> theWords;
 public:
     SentimentClassifier();
 
@@ -28,7 +27,7 @@ public:
     void predict(DSString);
     // TODO: evaluate must take 2 CLI for output files
     // 1. Classifier results, 2. classifier accuracy and errors
-    void evaluatePredictions();
+    void evaluatePredictions(DSString, DSString);
     //function to create vector of tweets from fileInput
     void createTweets();
     //function to read file inputs
