@@ -107,6 +107,8 @@ void SentimentClassifier::evaluatePredictions(DSString evalFile, DSString outFil
     createTweetTruths();
     writeToFilePredictions(outFile1);
     float correctCounter = tweets.size();
+    std::sort(tweets.begin(), tweets.end());
+    std::sort(truths.begin(), truths.end());
     for (size_t i = 0; i < tweets.size(); i++)
     {
         if ((tweets.at(i).getID() == truths.at(i).getID()) && tweets.at(i).getSentiment() != truths.at(i).getSentiment())
@@ -114,7 +116,7 @@ void SentimentClassifier::evaluatePredictions(DSString evalFile, DSString outFil
             --correctCounter;
         }
     }
-    float accuracy = correctCounter/tweets.size();
+    float accuracy = correctCounter / tweets.size();
     writeToFileEvaluation(outFile2, accuracy);
 }
 
@@ -193,7 +195,7 @@ void SentimentClassifier::writeToFileEvaluation(DSString fileName, float accurac
     {
         std::cout << "Error opening file\n";
     }
-    
+
     out << std::fixed << std::setprecision(3) << accuracy << "\n";
     for (size_t i = 0; i < tweets.size(); i++)
     {
