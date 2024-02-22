@@ -22,7 +22,7 @@ int main(int argc, char **argv)
     classifier.predict(argv[2]);
     }
     if (argc > 3){
-    classifier.evaluatePredictions(argv[3], argv[4]);
+    classifier.evaluatePredictions(argv[3], argv[4], argv[5]);
     }
     else{std::cout << "please enter command line arguments\n";}
 
