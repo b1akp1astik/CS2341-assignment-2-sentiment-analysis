@@ -75,23 +75,47 @@ void SentimentClassifier::predict(DSString testFile)
         size_t goodCounter = 0;
         size_t badCounter = 0;
         for (size_t j = 0; j < tweets.at(i).getWordCount(); j++)
-        { 
+        {
             auto it = std::find(words.begin(), words.end(), tweets.at(i).getWordAt(j));
             index = std::distance(words.begin(), it);
-            if(it != words.end()){
-            if (words.at(index).getSentiment() == 4){
-                goodCounter++;
-            }
-            else{badCounter++;}
+            if (it != words.end())
+            {
+                if (words.at(index).getSentiment() == 4)
+                {
+                    goodCounter++;
+                }
+                else
+                {
+                    badCounter++;
+                }
             }
         }
-        if (goodCounter > badCounter){tweets.at(i).setSentiment("4");}
-        else{tweets.at(i).setSentiment("0");}
+        if (goodCounter > badCounter)
+        {
+            tweets.at(i).setSentiment("4");
+        }
+        else
+        {
+            tweets.at(i).setSentiment("0");
+        }
     }
 }
 
-void SentimentClassifier::evaluatePredictions(DSString file1, DSString file2)
+void SentimentClassifier::evaluatePredictions(DSString evalFile, DSString outFile1, DSString outFile2)
 {
+    readFile(evalFile);
+    createTweetTruths();
+    writeToFilePredictions(outFile1);
+    float correctCounter = tweets.size();
+    for (size_t i = 0; i < tweets.size(); i++)
+    {
+        if ((tweets.at(i).getID() == truths.at(i).getID()) && tweets.at(i).getSentiment() != truths.at(i).getSentiment())
+        {
+            --correctCounter;
+        }
+    }
+    float accuracy = correctCounter/tweets.size();
+    writeToFileEvaluation(outFile2, accuracy);
 }
 
 void SentimentClassifier::createTweets()
@@ -101,6 +125,15 @@ void SentimentClassifier::createTweets()
     {
         tweets.push_back(fileInput.at(i));
         tweets.at(i - 1).tokenizeWords();
+    }
+}
+
+void SentimentClassifier::createTweetTruths()
+{
+    truths.clear();
+    for (size_t i = 1; i < fileInput.size(); i++)
+    {
+        truths.push_back(fileInput.at(i));
     }
 }
 
@@ -129,7 +162,7 @@ void SentimentClassifier::readFile(DSString fileName)
     in.close();
 }
 
-void SentimentClassifier::writeToFile(DSString fileName)
+void SentimentClassifier::writeToFilePredictions(DSString fileName)
 {
     std::ofstream out;
     std::string file = fileName.string();
@@ -140,4 +173,34 @@ void SentimentClassifier::writeToFile(DSString fileName)
     {
         std::cout << "Error opening file\n";
     }
+
+    out << "Sentiment,id\n";
+    for (size_t i = 0; i < tweets.size(); i++)
+    {
+        out << tweets.at(i).getSentiment() << "," << tweets.at(i).getID() << "\n";
+    }
+    out.close();
+}
+
+void SentimentClassifier::writeToFileEvaluation(DSString fileName, float accuracy)
+{
+    std::ofstream out;
+    std::string file = fileName.string();
+
+    out.open(file);
+
+    if (!out.is_open())
+    {
+        std::cout << "Error opening file\n";
+    }
+    
+    out << std::fixed << std::setprecision(3) << accuracy << "\n";
+    for (size_t i = 0; i < tweets.size(); i++)
+    {
+        if ((tweets.at(i).getID() == truths.at(i).getID()) && tweets.at(i).getSentiment() != truths.at(i).getSentiment())
+        {
+            out << tweets.at(i).getSentiment() << ", " << truths.at(i).getSentiment() << ", " << tweets.at(i).getID() << "\n";
+        }
+    }
+    out.close();
 }
