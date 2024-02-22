@@ -9,7 +9,9 @@ class Word
 private:
     DSString theWord; //a DSString containing word
     size_t count;//times word appeared
-    size_t sentiment; //determined sentiment
+    int sentiment; //determined sentiment
+    size_t goodTweets = 0;
+    size_t badTweets = 0;
 
 public:
 
@@ -18,13 +20,34 @@ Word();
 
 Word(DSString);
 
-void updateCount();
+//prefix operator ++ overwrite
+Word& operator++();
 
-void setLowerCase();
+//postfix operator ++ overwrite
+Word operator++(int);
+
+
+bool operator==(const Word &) const;
+bool operator==(const DSString &) const;
+bool operator!=(const Word &) const;
+bool operator!=(const DSString &) const;
+bool operator<(const Word &) const;
+bool operator<(const DSString &) const;
+
+void setSentiment(int);
+
+void setSentiment();
+
+void plusGood();
+void plusBad();
 
 size_t getCount() const;
 
 DSString getWord() const;
+
+int getSentiment() const;
+
+void print() const;
 
 };
 

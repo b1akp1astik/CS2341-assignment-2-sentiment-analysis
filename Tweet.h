@@ -15,6 +15,7 @@ private: // contains full tweet data sentiment,id,Date,Query,User,Tweet
     DSString query;     // tweets Query
     DSString user;      // tweets User
     DSString theTweet;  // the tweet
+    std::vector<DSString> words; // vector of words
 
 public:
     // constructors and functions
@@ -26,8 +27,11 @@ public:
     void setSentiment(DSString);
     // getters
     DSString getSentiment() const;
+    bool isGood() const;
     DSString getID() const;
     DSString getTheTweet() const;
+    DSString getWordAt(size_t) const;
+    size_t getWordCount() const;
     // tokenizer and parser for organizing data
     void tokenizeTweet(DSString);
     // word tokenize function

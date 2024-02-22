@@ -54,6 +54,35 @@ void Tweet::setSentiment(DSString theSentiment)
     sentiment = theSentiment;
 }
 
+DSString Tweet::getSentiment() const
+{
+    return sentiment;
+}
+
+bool Tweet::isGood() const
+{
+    if(getSentiment() == "4"){return true;}
+    else{return false;}
+}
+
+DSString Tweet::getID() const
+{
+    return id;
+}
+DSString Tweet::getTheTweet() const
+{
+    return theTweet;
+}
+
+DSString Tweet::getWordAt(size_t index) const
+{
+    return words.at(index);
+}
+size_t Tweet::getWordCount() const
+{
+    return words.size();
+}
+
 // needs changes to work with updated tokenize function
 void Tweet::tokenizeTweet(DSString aTweet)
 {
@@ -81,9 +110,8 @@ void Tweet::tokenizeTweet(DSString aTweet)
 void Tweet::tokenizeWords()
 {
 
-    std::vector<DSString> words;
-
     DSString text = theTweet;
+    text.toLower();
     words.push_back(text.tokenize(" "));
     while (words.at(words.size() - 1) != "\0")
     {

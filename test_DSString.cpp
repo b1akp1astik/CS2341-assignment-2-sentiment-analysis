@@ -166,6 +166,7 @@ int main()
     }
 
     tweetsList.at(0).tokenizeWords();
+    cout << tweetsList.at(0).isGood() << endl;
 
     return 0;
 }
