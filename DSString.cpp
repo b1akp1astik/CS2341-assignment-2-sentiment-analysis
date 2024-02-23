@@ -294,7 +294,8 @@ std::ostream &operator<<(std::ostream &output, const DSString &rhs)
 // substring within a string or a function that breaks a string into words.
 // You will need a split or tokenize function.
 
-size_t DSString::find(DSString sub)
+// TODO: implement find with start index
+size_t DSString::find(DSString sub, size_t index = 0)
 {
     if (sub == "\0")
     {
@@ -338,6 +339,7 @@ size_t DSString::find(DSString sub)
     return len;
 }
 
+//TODO: improve tokenize function to take multiple delimiters
 DSString DSString::tokenize(DSString delimiter)
 {
     DSString token;

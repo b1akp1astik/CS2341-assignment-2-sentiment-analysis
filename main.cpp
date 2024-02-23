@@ -14,7 +14,7 @@ int main(int argc, char **argv)
     // 4. classifier results file name - see Output Files section below
     // 5. classifier accuracy and errors file name - see Output Files section below
     SentimentClassifier classifier;
-
+    //TODO: implement stemming
     if (argc > 1){
     classifier.train(argv[1]);
     }

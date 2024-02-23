@@ -96,7 +96,7 @@ public:
     // substring within a string or a function that breaks a string into words.
     // You will need a split or tokenize function.
 
-    size_t find(DSString);
+    size_t find(DSString, size_t);
     DSString tokenize(DSString);
 };
 
