@@ -295,7 +295,7 @@ std::ostream &operator<<(std::ostream &output, const DSString &rhs)
 // You will need a split or tokenize function.
 
 // TODO: implement find with start index
-size_t DSString::find(DSString sub, size_t index = 0)
+size_t DSString::find(DSString sub, size_t startIndex = 0)
 {
     if (sub == "\0")
     {
@@ -309,11 +309,35 @@ size_t DSString::find(DSString sub, size_t index = 0)
     {
         return 0;
     }
-    if ((sub.len > len) || sub.len == 0)
+    if ((sub.len > len) || (sub.len > (len - startIndex))|| (sub.len == 0))
     {
         std::cout << sub << "Not found\n";
         return len;
     }
+    if (startIndex > 0) {
+        for (size_t i = startIndex; i < len; i++)
+    {
+        if ((i + sub.len) > len)
+        {
+            break;
+        }
+        if (data[i] == sub.data[0])
+        {
+            for (size_t j = 0; j < sub.len; j++)
+            {
+                if (data[i + j] != sub.data[j])
+                {
+                    break;
+                }
+                else if ((j == (sub.len - 1)) && (data[i + j] == sub.data[j]))
+                {
+                    return i;
+                }
+            }
+        }
+    }
+    }
+    else{
     for (size_t i = 0; i < len; i++)
     {
         if ((i + sub.len) > len)
@@ -335,6 +359,7 @@ size_t DSString::find(DSString sub, size_t index = 0)
             }
         }
     }
+}
     std::cout << sub << "Not found\n";
     return len;
 }
@@ -344,9 +369,15 @@ DSString DSString::tokenize(DSString delimiter)
 {
     DSString token;
     size_t index;
+    // size_t low;
     if (tokenIndex > 0)
     {
         token = this->substring(tokenIndex, len - tokenIndex);
+    //     for (size_t i = 0; i < delimiter.len; i++){
+    //     DSString aChar(std::string(1,delimiter[i]));
+    //     low = token.find(aChar);
+    //     if(low < index){index=low;}
+    // }
         index = token.find(delimiter);
         if (index == len)
         {
@@ -356,6 +387,11 @@ DSString DSString::tokenize(DSString delimiter)
         tokenIndex += index + 1;
         return token;
     }
+    // for (size_t i = 0; i < delimiter.len; i++){
+    //     DSString aChar(std::string(1,delimiter[i]));
+    //     low = find(aChar);
+    //     if(low < index){index=low;}
+    // }
     index = find(delimiter);
     token = this->substring(0, index);
     tokenIndex = index + 1;
