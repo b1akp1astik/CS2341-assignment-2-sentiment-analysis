@@ -90,6 +90,17 @@ int Word::getSentiment() const
     return sentiment;
 }
 
+
+size_t Word::getGood() const
+{
+    return goodTweets;
+}
+
+size_t Word::getBad() const
+{
+    return badTweets;
+}
+
 void Word::print() const
 {
     std::cout << theWord << " appeared " << count << " times. Sentiment is: " << sentiment << "\n";

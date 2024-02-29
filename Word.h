@@ -45,6 +45,10 @@ size_t getCount() const;
 
 DSString getWord() const;
 
+size_t getGood() const;
+
+size_t getBad() const;
+
 int getSentiment() const;
 
 void print() const;
