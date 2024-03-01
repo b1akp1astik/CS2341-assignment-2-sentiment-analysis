@@ -9,7 +9,7 @@
 #include "DSString.h"
 #include "Tweet.h"
 #include "Word.h"
-#include<iomanip>
+#include <iomanip>
 
 class SentimentClassifier
 {
@@ -20,6 +20,7 @@ private:
     std::vector<Tweet> tweets;
     std::vector<Tweet> truths;
     std::vector<Word> words;
+
 public:
     SentimentClassifier();
 
@@ -31,11 +32,11 @@ public:
     // TODO: evaluate must take 2 CLI for output files
     // 1. Classifier results, 2. classifier accuracy and errors
     void evaluatePredictions(DSString, DSString, DSString);
-    //function to create vector of tweets from fileInput
+    // function to create vector of tweets from fileInput
     void createTweets();
-    //function to create vector of tweet truths
+    // function to create vector of tweet truths
     void createTweetTruths();
-    //function to read file inputs
+    // function to read file inputs
     void readFile(DSString);
 
     void writeToFilePredictions(DSString);

@@ -28,26 +28,26 @@ Replace the following image with your diagram. You can draw it by hand and take 
 
 2. How long did your code take for training and what is the time complexity of your training implementation (Big-Oh notation)? Remember that training includes reading the tweets, breaking it into words, counting, ... Explain why you get this complexity (e.g., what does `N` stand for and how do your data structures/algorithms affect the complexity).
 
-   > Your answer
+   > Training took 6.69 seconds.
 
 3. How long did your code take for classification and what is the time complexity of your classification implementation (Big-Oh notation)? Explain why.
 
-   > Your answer
+   > Predict took 21.47 seconds.
 
 4. What accuracy did your algorithm achieve on the provides training and test data? 
 
-   > My accuracy: 66%
+   > My accuracy: 67.4%
 
    The TA will run your code on Linux and that accuracy value will be used to determine your grade.
 
 5. What were the changes that you made that improved the accuracy the most?
    
-   > Your answer
+   > Stop words were the biggest improvement but I got a slight improvement from improving my tokenizing.
 
 6. How do you know that you use proper memory management? I.e., how do you know that you do not have
    a memory leak?
 
-   > I ran my code through Valgrind and it shows no leaks both with the DSString test program and the actual sentiment classifier program.
+   > I ran my code through Valgrind and it shows no leaks or memory issues both with the DSString test program and the actual sentiment classifier program.
 
 6. What was the most challenging part of the assignment?
 

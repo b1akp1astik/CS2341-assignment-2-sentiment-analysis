@@ -1,6 +1,6 @@
 #include "Word.h"
 
-//constructors and functions implemented
+// constructors and functions implemented
 
 Word::Word()
     : theWord{""}, count{0}, sentiment{2}
@@ -10,68 +10,113 @@ Word::Word()
 Word::Word(DSString newWord)
     : count{1}, sentiment{2}
 {
-theWord = newWord;
+    theWord = newWord;
 }
 
-Word& Word::operator++(){
-++count;
-return *this;
+Word &Word::operator++()
+{
+    ++count;
+    return *this;
 }
 
-Word Word::operator++(int){
-Word temp = *this;
-count++;
-return temp;
+Word Word::operator++(int)
+{
+    Word temp = *this;
+    count++;
+    return temp;
 }
-
 
 bool Word::operator==(const Word &rhs) const
 {
-    if(theWord == rhs.theWord){return true;}
-    else{return false;}
+    if (theWord == rhs.theWord)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 bool Word::operator==(const DSString &rhs) const
 {
-    if(theWord == rhs){return true;}
-    else{return false;}
+    if (theWord == rhs)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 bool Word::operator!=(const Word &rhs) const
 {
-    if(theWord != rhs.theWord){return true;}
-    else{return false;}
+    if (theWord != rhs.theWord)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 bool Word::operator!=(const DSString &rhs) const
 {
-    if(theWord != rhs){return true;}
-    else{return false;}
+    if (theWord != rhs)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 bool Word::operator<(const Word &rhs) const
 {
-    if(theWord < rhs.theWord){return true;}
-    else{return false;}
+    if (theWord < rhs.theWord)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 bool Word::operator<(const DSString &rhs) const
 {
-    if(theWord < rhs){return true;}
-    else{return false;}
+    if (theWord < rhs)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
-void Word::setSentiment(int s){
-sentiment = s;
+void Word::setSentiment(int s)
+{
+    sentiment = s;
 }
 
-void Word::setSentiment(){
-    if (goodTweets > badTweets){
+void Word::setSentiment()
+{
+    if (goodTweets > badTweets)
+    {
         sentiment = 4;
     }
-    else{sentiment = 0;}
+    else
+    {
+        sentiment = 0;
+    }
 }
 
-void Word::plusGood(){
+void Word::plusGood()
+{
     goodTweets++;
 }
 
-void Word::plusBad(){
+void Word::plusBad()
+{
     badTweets++;
 }
 
@@ -89,7 +134,6 @@ int Word::getSentiment() const
 {
     return sentiment;
 }
-
 
 size_t Word::getGood() const
 {

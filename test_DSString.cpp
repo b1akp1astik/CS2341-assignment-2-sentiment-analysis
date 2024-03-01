@@ -84,14 +84,14 @@ int main()
 
     // create variables to test i/o
     std::ifstream in;
-    std::string row;
-    std::string fileName;
+    char buffer[2000];
+    DSString fileName;
     std::vector<DSString> fileInput;
 
     fileName = "data/test.txt";
 
     // opens external file to input stream
-    in.open(fileName);
+    in.open(fileName.string());
 
     // checks if file opened succesffully
     if (!in.is_open())
@@ -100,9 +100,9 @@ int main()
         return 1;
     }
     // saves input file line by line to string row and converts to DSString vector
-    while (getline(in, row))
+    while (in.getline(buffer, 2000))
     {
-        fileInput.push_back(row);
+        fileInput.push_back(buffer);
     }
 
     // closes input file

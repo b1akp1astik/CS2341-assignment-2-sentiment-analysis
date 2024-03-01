@@ -2,11 +2,11 @@
 SentimentClassifier::SentimentClassifier()
 {
     std::ifstream in;
-    std::string row;
-    std::string file = "data/stopwords.txt";
+    char buffer[2000];
+    DSString file = "data/stopwords.txt";
 
     // opens external file to input stream
-    in.open(file);
+    in.open(file.string());
 
     // checks if file opened succesffully
     if (!in.is_open())
@@ -14,9 +14,9 @@ SentimentClassifier::SentimentClassifier()
         std::cout << "Error reading file\n";
     }
     // saves input file line by line to string row and converts to DSString vector
-    while (getline(in, row))
+    while (in.getline(buffer, 2000))
     {
-        stopWords.push_back(row);
+        stopWords.push_back(buffer);
     }
 
     // closes input file
@@ -66,17 +66,18 @@ void SentimentClassifier::train(DSString testFile)
         }
     }
 
-    
     std::sort(words.begin(), words.end());
-    for (size_t i = 0; i < stopWords.size(); i++){
+    for (size_t i = 0; i < stopWords.size(); i++)
+    {
         auto it = std::find(words.begin(), words.end(), stopWords.at(i));
-        if(it != words.end()){
+        if (it != words.end())
+        {
             words.erase(it);
         }
     }
 
     for (size_t i = 0; i < words.size(); i++)
-    { 
+    {
         words.at(i).setSentiment();
     }
     // std::cout << words.size() << std::endl;
@@ -90,9 +91,11 @@ void SentimentClassifier::train(DSString testFile)
         std::cout << "Error opening file\n";
     }
     out << words.size() << " words across " << tweets.size() << " tweets\n";
-    for(size_t i = 0; i < words.size(); i++){
-        if(words.at(i).getCount() == 1)
-        out << "\"" << words.at(i).getWord() << "\" appeared " << words.at(i).getCount() << " times. Sentiment is: " << words.at(i).getSentiment() << " from " << words.at(i).getGood() << " good tweets and " << words.at(i).getBad() << " bad tweets." << "\n";
+    for (size_t i = 0; i < words.size(); i++)
+    {
+        if (words.at(i).getCount() == 1)
+            out << "\"" << words.at(i).getWord() << "\" appeared " << words.at(i).getCount() << " times. Sentiment is: " << words.at(i).getSentiment() << " from " << words.at(i).getGood() << " good tweets and " << words.at(i).getBad() << " bad tweets."
+                << "\n";
     }
 }
 
@@ -173,13 +176,17 @@ void SentimentClassifier::createTweetTruths()
 
 void SentimentClassifier::readFile(DSString fileName)
 {
+    // char buffer[2000];
+    // char* buffer = new char[2000]
+    // in.getline(buffer,2000) reads up to the next line
+    // in.getline(buffer,2000,',') read up to the comma, then put you after the comma
+    // in >> int/size_t
     std::ifstream in;
-    std::string row;
-    std::string file = fileName.string();
+    char buffer[2000];
     fileInput.clear();
 
     // opens external file to input stream
-    in.open(file);
+    in.open(fileName.string());
 
     // checks if file opened succesffully
     if (!in.is_open())
@@ -187,9 +194,9 @@ void SentimentClassifier::readFile(DSString fileName)
         std::cout << "Error reading file\n";
     }
     // saves input file line by line to string row and converts to DSString vector
-    while (getline(in, row))
+    while (in.getline(buffer, 2000))
     {
-        fileInput.push_back(row);
+        fileInput.push_back(buffer);
     }
 
     // closes input file
@@ -199,9 +206,8 @@ void SentimentClassifier::readFile(DSString fileName)
 void SentimentClassifier::writeToFilePredictions(DSString fileName)
 {
     std::ofstream out;
-    std::string file = fileName.string();
 
-    out.open(file);
+    out.open(fileName.string());
 
     if (!out.is_open())
     {
@@ -219,9 +225,9 @@ void SentimentClassifier::writeToFilePredictions(DSString fileName)
 void SentimentClassifier::writeToFileEvaluation(DSString fileName, float accuracy)
 {
     std::ofstream out;
-    std::string file = fileName.string();
+    // std::string file = fileName.string();
 
-    out.open(file);
+    out.open(fileName.string());
 
     if (!out.is_open())
     {
@@ -242,9 +248,9 @@ void SentimentClassifier::writeToFileEvaluation(DSString fileName, float accurac
 void SentimentClassifier::writeToFileTweetCheck()
 {
     std::ofstream out;
-    std::string file = "data/TweetCheck.txt";
+    DSString file = "data/TweetCheck.txt";
 
-    out.open(file);
+    out.open(file.string());
 
     if (!out.is_open())
     {

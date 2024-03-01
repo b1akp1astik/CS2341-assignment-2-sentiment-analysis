@@ -309,62 +309,64 @@ size_t DSString::find(DSString sub, size_t startIndex = 0)
     {
         return 0;
     }
-    if ((sub.len > len) || (sub.len > (len - startIndex))|| (sub.len == 0))
+    if ((sub.len > len) || (sub.len > (len - startIndex)) || (sub.len == 0))
     {
-        //std::cout << sub << "Not found\n";
+        // std::cout << sub << "Not found\n";
         return len;
     }
-    if (startIndex > 0) {
+    if (startIndex > 0)
+    {
         for (size_t i = startIndex; i < len; i++)
-    {
-        if ((i + sub.len) > len)
         {
-            break;
-        }
-        if (data[i] == sub.data[0])
-        {
-            for (size_t j = 0; j < sub.len; j++)
+            if ((i + sub.len) > len)
             {
-                if (data[i + j] != sub.data[j])
+                break;
+            }
+            if (data[i] == sub.data[0])
+            {
+                for (size_t j = 0; j < sub.len; j++)
                 {
-                    break;
-                }
-                else if ((j == (sub.len - 1)) && (data[i + j] == sub.data[j]))
-                {
-                    return i;
+                    if (data[i + j] != sub.data[j])
+                    {
+                        break;
+                    }
+                    else if ((j == (sub.len - 1)) && (data[i + j] == sub.data[j]))
+                    {
+                        return i;
+                    }
                 }
             }
         }
     }
-    }
-    else{
-    for (size_t i = 0; i < len; i++)
+    else
     {
-        if ((i + sub.len) > len)
+        for (size_t i = 0; i < len; i++)
         {
-            break;
-        }
-        if (data[i] == sub.data[0])
-        {
-            for (size_t j = 0; j < sub.len; j++)
+            if ((i + sub.len) > len)
             {
-                if (data[i + j] != sub.data[j])
+                break;
+            }
+            if (data[i] == sub.data[0])
+            {
+                for (size_t j = 0; j < sub.len; j++)
                 {
-                    break;
-                }
-                else if ((j == (sub.len - 1)) && (data[i + j] == sub.data[j]))
-                {
-                    return i;
+                    if (data[i + j] != sub.data[j])
+                    {
+                        break;
+                    }
+                    else if ((j == (sub.len - 1)) && (data[i + j] == sub.data[j]))
+                    {
+                        return i;
+                    }
                 }
             }
         }
     }
-}
-    //std::cout << sub << "Not found\n";
+    // std::cout << sub << "Not found\n";
     return len;
 }
 
-//TODO: improve tokenize function to take multiple delimiters
+// TODO: improve tokenize function to take multiple delimiters
 DSString DSString::tokenize(DSString delimiter)
 {
     DSString token;
@@ -373,11 +375,11 @@ DSString DSString::tokenize(DSString delimiter)
     if (tokenIndex > 0)
     {
         token = this->substring(tokenIndex, len - tokenIndex);
-    //     for (size_t i = 0; i < delimiter.len; i++){
-    //     DSString aChar(std::string(1,delimiter[i]));
-    //     low = token.find(aChar);
-    //     if(low < index){index=low;}
-    // }
+        //     for (size_t i = 0; i < delimiter.len; i++){
+        //     DSString aChar(std::string(1,delimiter[i]));
+        //     low = token.find(aChar);
+        //     if(low < index){index=low;}
+        // }
         index = token.find(delimiter);
         if (index == len)
         {

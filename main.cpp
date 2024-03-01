@@ -2,6 +2,7 @@
 // repository cloned to genuse server 62
 #include <iostream>
 #include "SentimentClassifier.h"
+#include <chrono>
 
 int main(int argc, char **argv)
 {
@@ -17,11 +18,27 @@ int main(int argc, char **argv)
     // TODO: implement stemming
     if (argc > 1)
     {
+        auto start = std::chrono::high_resolution_clock::now();
+
         classifier.train(argv[1]);
+
+        auto end = std::chrono::high_resolution_clock::now();
+
+        std::chrono::duration<double> duration = end - start;
+
+        std::cout << "Train took " << duration.count() << " seconds\n";
     }
     if (argc > 2)
     {
+        auto start = std::chrono::high_resolution_clock::now();
+
         classifier.predict(argv[2]);
+
+        auto end = std::chrono::high_resolution_clock::now();
+
+        std::chrono::duration<double> duration = end - start;
+
+        std::cout << "Predict took " << duration.count() << " seconds\n";
     }
     if (argc > 3)
     {

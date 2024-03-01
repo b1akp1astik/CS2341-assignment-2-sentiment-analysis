@@ -7,52 +7,49 @@ class Word
 {
 
 private:
-    DSString theWord; //a DSString containing word
-    size_t count;//times word appeared
-    int sentiment; //determined sentiment
+    DSString theWord; // a DSString containing word
+    size_t count;     // times word appeared
+    int sentiment;    // determined sentiment
     size_t goodTweets = 0;
     size_t badTweets = 0;
 
 public:
+    // constructors and functions
+    Word();
 
-//constructors and functions
-Word();
+    Word(DSString);
 
-Word(DSString);
+    // prefix operator ++ overwrite
+    Word &operator++();
 
-//prefix operator ++ overwrite
-Word& operator++();
+    // postfix operator ++ overwrite
+    Word operator++(int);
 
-//postfix operator ++ overwrite
-Word operator++(int);
+    bool operator==(const Word &) const;
+    bool operator==(const DSString &) const;
+    bool operator!=(const Word &) const;
+    bool operator!=(const DSString &) const;
+    bool operator<(const Word &) const;
+    bool operator<(const DSString &) const;
 
+    void setSentiment(int);
 
-bool operator==(const Word &) const;
-bool operator==(const DSString &) const;
-bool operator!=(const Word &) const;
-bool operator!=(const DSString &) const;
-bool operator<(const Word &) const;
-bool operator<(const DSString &) const;
+    void setSentiment();
 
-void setSentiment(int);
+    void plusGood();
+    void plusBad();
 
-void setSentiment();
+    size_t getCount() const;
 
-void plusGood();
-void plusBad();
+    DSString getWord() const;
 
-size_t getCount() const;
+    size_t getGood() const;
 
-DSString getWord() const;
+    size_t getBad() const;
 
-size_t getGood() const;
+    int getSentiment() const;
 
-size_t getBad() const;
-
-int getSentiment() const;
-
-void print() const;
-
+    void print() const;
 };
 
 #endif
