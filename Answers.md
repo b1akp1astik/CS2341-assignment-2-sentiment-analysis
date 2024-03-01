@@ -2,13 +2,13 @@
 
 **Complete this document, commit your changes to Github and submit the repository URL to Canvas.** Keep your answers short and precise.
 
-Your Name:
+Your Name: Harley Gribble
 
 Used free extension: [ ] 24 hrs or [ ] 48 hrs
 
-[ ] Early submission (48 hrs)
+[X] Early submission (48 hrs)
 
-[ ] Bonus work. Describe: ...
+[X] Bonus work. Describe: accuracy percentage of 67.4%
 
 Place [x] for what applies.
 
@@ -24,7 +24,7 @@ Replace the following image with your diagram. You can draw it by hand and take 
 
 1. How do you train the model and how do you classify a new tweet? Give a short description of the main steps.
 
-    > Your answer
+    > For my taining program I go through the list of tweets and parse it into the comma seperated categories from the csv file. I then break the actual text of the tweet up into induvidual words. I then create a vector of each word that appears throughout the tweets and count how many good and bad tweets they appear in. I count the word as good or bad based on which appearance was greater. To classify the new tweets I break them up in the same method and compare their words to my vector of sentiment rated words. I assign the tweets sentiment based on wether it has more good or bad words.
 
 2. How long did your code take for training and what is the time complexity of your training implementation (Big-Oh notation)? Remember that training includes reading the tweets, breaking it into words, counting, ... Explain why you get this complexity (e.g., what does `N` stand for and how do your data structures/algorithms affect the complexity).
 
@@ -36,7 +36,7 @@ Replace the following image with your diagram. You can draw it by hand and take 
 
 4. What accuracy did your algorithm achieve on the provides training and test data? 
 
-   > My accuracy: xx%
+   > My accuracy: 66%
 
    The TA will run your code on Linux and that accuracy value will be used to determine your grade.
 
@@ -47,8 +47,8 @@ Replace the following image with your diagram. You can draw it by hand and take 
 6. How do you know that you use proper memory management? I.e., how do you know that you do not have
    a memory leak?
 
-   > Your answer
+   > I ran my code through Valgrind and it shows no leaks both with the DSString test program and the actual sentiment classifier program.
 
 6. What was the most challenging part of the assignment?
 
-   > Your answer
+   > I struggled mostly with getting my accuracy up. I initially struggled figuring out how to make the DSString class without using Strings. Once I had that operational the actual classification was not terrible, however, improving it even a small percentage was very challenging.
