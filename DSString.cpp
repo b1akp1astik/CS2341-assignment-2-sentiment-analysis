@@ -245,7 +245,7 @@ DSString DSString::toLower() const // look at the ASCII table for this!
     {
         if (lowerCase[i] >= 65 && lowerCase[i] <= 90)
         {
-            lowerCase[i] + 32;
+            lowerCase[i] += 32;
         }
     }
     return lowerCase;
@@ -311,7 +311,7 @@ size_t DSString::find(DSString sub, size_t startIndex = 0)
     }
     if ((sub.len > len) || (sub.len > (len - startIndex))|| (sub.len == 0))
     {
-        std::cout << sub << "Not found\n";
+        //std::cout << sub << "Not found\n";
         return len;
     }
     if (startIndex > 0) {
@@ -360,7 +360,7 @@ size_t DSString::find(DSString sub, size_t startIndex = 0)
         }
     }
 }
-    std::cout << sub << "Not found\n";
+    //std::cout << sub << "Not found\n";
     return len;
 }
 
