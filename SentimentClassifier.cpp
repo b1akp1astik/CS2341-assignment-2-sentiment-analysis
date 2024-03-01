@@ -81,19 +81,19 @@ void SentimentClassifier::train(DSString testFile)
     }
     // std::cout << words.size() << std::endl;
 
-    // std::ofstream out;
+    std::ofstream out;
 
-    // out.open("words.txt");
+    out.open("data/words.txt");
 
-    // if (!out.is_open())
-    // {
-    //     std::cout << "Error opening file\n";
-    // }
-    // out << words.size() << " words across " << tweets.size() << " tweets\n";
-    // for(size_t i = 0; i < words.size(); i++){
-    //     words.at(i).setSentiment();
-    //     out << "\"" << words.at(i).getWord() << "\" appeared " << words.at(i).getCount() << " times. Sentiment is: " << words.at(i).getSentiment() << "\n";
-    // }
+    if (!out.is_open())
+    {
+        std::cout << "Error opening file\n";
+    }
+    out << words.size() << " words across " << tweets.size() << " tweets\n";
+    for(size_t i = 0; i < words.size(); i++){
+        if(words.at(i).getCount() == 1)
+        out << "\"" << words.at(i).getWord() << "\" appeared " << words.at(i).getCount() << " times. Sentiment is: " << words.at(i).getSentiment() << " from " << words.at(i).getGood() << " good tweets and " << words.at(i).getBad() << " bad tweets." << "\n";
+    }
 }
 
 void SentimentClassifier::predict(DSString testFile)
