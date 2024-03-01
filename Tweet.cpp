@@ -125,11 +125,30 @@ void Tweet::tokenizeWords()
 {
 
     DSString text = theTweet;
-    text.toLower();
-    words.push_back(text.tokenize(" "));
-    while (words.at(words.size() - 1) != "\0")
-    {
-        words.push_back(text.tokenize(" "));
-    }
-    words.pop_back();
+    text = text.toLower();
+    size_t start;
+    size_t stop;
+
+   for(size_t i = 0; i < text.length(); i++){
+        if(text[i] > 96 && text[i] < 123){
+            start = i;
+            stop = 0;
+            while(text[i] > 96 && text[i] < 123){
+                i++;
+                stop++;
+            }
+            if(text[i] == 39){
+                DSString temp = text.substring(start, stop);
+                i++;
+                while(text[i] > 96 && text[i] < 123){
+                i++;
+                stop++;
+            }
+            words.push_back(temp + text.substring(start, stop));
+            }
+            else{
+            words.push_back(text.substring(start, stop));
+            }
+        }
+   }
 }
