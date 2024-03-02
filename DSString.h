@@ -14,28 +14,19 @@ class DSString
 {
 
 private:
-    char *data; // a pointer to a character array containing the string with a `\0` terminator
-    size_t len; // the length of the string (without the terminator)
-    // Note: we keep the terminator only so we can return a c-string version in function c_str().
-    size_t tokenIndex = 0;
+    char *data;            // a pointer to a character array containing the string with a `\0` terminator
+    size_t len;            // the length of the string (without the terminator)
+    size_t tokenIndex = 0; // index used for repeated calls to tokenize function to remember position
 
 public:
-    /**
-     * Make sure you implement the rule-of-three and use proper memory management.
-     * To help you get started, you can implement the following:
-     **/
-
-    DSString();
-    DSString(const char *); // constructor that converts a cstring
-    // you can also provide  DSString(const std::string &); for std::string
-    DSString(const std::string &);
+    DSString();                    // default constructor
+    DSString(const char *);        // constructor that converts a cstring
+    DSString(const std::string &); // constructor that converts std::string
 
     // Rule of three is needed if dynamic memory allocation is used
     DSString(const DSString &);            // copy constructor
     ~DSString();                           // destructor
-    DSString &operator=(const DSString &); // assignment operator
-
-    // you can also implement the move versions for the big 5 (C+11)
+    DSString &operator=(const DSString &); // = assignment operator
 
     size_t length() const; // returns the length of the string
 
@@ -46,13 +37,13 @@ public:
      */
     DSString operator+(const DSString &) const;
 
-    /**
-     * Standard relational operators to compare and order your strings.
-     * Feel free to add additional.
-     **/
+    // operator == overide for comparison
     bool operator==(const DSString &) const;
+    // operator != overide for comparison
     bool operator!=(const DSString &) const;
+    // operator != overide for comparing char arrrays
     bool operator!=(const char *) const;
+    // operator < overide for compare
     bool operator<(const DSString &) const;
 
     /**
@@ -71,7 +62,7 @@ public:
      *
      * @return DSString
      */
-    DSString toLower() const; // look at the ASCII table for this!
+    DSString toLower() const;
 
     /**
      * the c_str function returns a pointer a null-terminated c-string holding the
@@ -80,7 +71,7 @@ public:
      **/
     char *c_str() const;
 
-    // a conversion to std::string would also be nice: string string() const;
+    // a conversion to std::string;
     std::string string() const;
 
     /**
@@ -91,12 +82,14 @@ public:
      **/
     friend std::ostream &operator<<(std::ostream &, const DSString &);
 
-    // You are free to add more functionality to the class.  For example,
-    // you may want to add a find(...) function that will search for a
-    // substring within a string or a function that breaks a string into words.
-    // You will need a split or tokenize function.
-
+    /// @brief searches dsstring for substring passed
+    /// @param DSString to find
+    /// @param size_t of index to start search
+    /// @return size_t of index found
     size_t find(DSString, size_t);
+    /// @brief takes dsstring of delimiter and parses string up to that point, resumes at next index on subsequent calls
+    /// @param  DSString for delimiter to search for
+    /// @return the new parsed DSString
     DSString tokenize(DSString);
 };
 

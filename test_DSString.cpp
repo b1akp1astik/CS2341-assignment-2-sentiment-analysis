@@ -7,6 +7,7 @@
 
 #include "DSString.h"
 #include "Tweet.h"
+#include "porter2_stemmer.h"
 
 using namespace std;
 
@@ -115,17 +116,18 @@ int main()
     }
 
     // testing tokenize function
-    //  DSString token = fileInput.at(0).tokenize(',');
-    //  std::cout << token << " came from: " << fileInput[0] << "\n";
+    DSString token = fileInput.at(0).tokenize(",");
+    std::cout << token << " came from: " << fileInput[0] << "\n";
 
+    // testing operator overloads
     DSString x = "x";
     DSString y = "y";
 
-    // std::cout << "x is " << x << " and y is " << y << "/n";
-    // std::cout << x << " == " << y << " is " << (x==y) << "/n";
+    std::cout << "x is " << x << " and y is " << y << "/n";
+    std::cout << x << " == " << y << " is " << (x == y) << "/n";
 
-    // std::cout << "x is " << x << " and y is " << y << "/n";
-    // std::cout << x << " != " << y << " is " << (x!=y) << "/n";
+    std::cout << "x is " << x << " and y is " << y << "/n";
+    std::cout << x << " != " << y << " is " << (x != y) << "/n";
 
     // testing != function
     bool tester;
@@ -140,22 +142,23 @@ int main()
     tester = (x == y);
     cout << tester << "\n";
 
-    //     //testing Tweet single parameter constructor
-    //    Tweet myTweet(fileInput.at(1));
+    // testing Tweet single parameter constructor
+    Tweet myTweet(fileInput.at(1));
 
-    //    Tweet meother(fileInput.at(3));
+    Tweet meother(fileInput.at(3));
 
-    //    //testing vector of tweets
-    //    std::vector<Tweet> tweets;
+    // testing vector of tweets
+    std::vector<Tweet> tweets;
 
-    //    for(size_t i = 0; i < fileInput.size(); i++){
-    //     tweets.push_back(fileInput.at(i));
-    //    }
+    for (size_t i = 0; i < fileInput.size(); i++)
+    {
+        tweets.push_back(fileInput.at(i));
+    }
 
-    // //testnig updated tokenize and find functions
-    // DSString token = fileInput.at(0).tokenize(",");
-    // std::cout << token << " came from: " << fileInput[0] << "\n";
-    // DSString token2 = fileInput.at(0).tokenize(",");
+    // testnig updated tokenize and find functions
+    DSString token = fileInput.at(0).tokenize(",");
+    std::cout << token << " came from: " << fileInput[0] << "\n";
+    DSString token2 = fileInput.at(0).tokenize(",");
     // std::cout << token2 << " came from: " << fileInput[0] << "\n";
 
     // testing tweet changes
@@ -164,9 +167,34 @@ int main()
     {
         tweetsList.push_back(fileInput.at(i));
     }
-
+    // test tokenize words function
     tweetsList.at(0).tokenizeWords();
+    // testing is good function
     cout << tweetsList.at(0).isGood() << endl;
+
+    // testing porter2 stemmer, code taken from porter2 github
+    std::ifstream in2{"diffs.txt"};
+    std::string to_stem;
+    std::string stemmed;
+    bool mistake = false;
+    while (in2 >> to_stem >> stemmed)
+    {
+        std::string orig = to_stem;
+        Porter2Stemmer::trim(to_stem);
+        Porter2Stemmer::stem(to_stem);
+        if (to_stem != stemmed)
+        {
+            std::cout << "  incorrect!" << std::endl
+                      << std::endl
+                      << "to stem:  " << orig << std::endl
+                      << "stemmed:  " << to_stem << std::endl
+                      << "expected: " << stemmed << std::endl;
+            mistake = true;
+        }
+    }
+
+    if (!mistake)
+        std::cout << "Passed all tests!" << std::endl;
 
     return 0;
 }

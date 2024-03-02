@@ -33,10 +33,15 @@ endforeach()
 set(CMAKE_VERBOSE_MAKEFILE ON)
 add_compile_options(-Wall -Wextra -pedantic)
 
-# Create the executable (s)
-add_executable(sentiment main.cpp DSString.cpp SentimentClassifier.cpp Word.cpp Tweet.cpp)
 
-add_executable(test_DSString test_DSString.cpp DSString.cpp Tweet.cpp)
+add_library(porter2-stemmer porter2_stemmer.cpp)
+target_include_directories(porter2-stemmer PUBLIC ${PROJECT_SOURCE_DIR})
+target_compile_options(porter2-stemmer PUBLIC ${STDOPT})
+
+# Create the executable (s)
+add_executable(sentiment main.cpp DSString.cpp SentimentClassifier.cpp Word.cpp Tweet.cpp porter2_stemmer)
+
+add_executable(test_DSString test_DSString.cpp DSString.cpp Tweet.cpp porter2_stemmer)
 
 set(CMAKE_VERBOSE_MAKEFILE OFF)
 

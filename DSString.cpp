@@ -1,29 +1,12 @@
 #include "DSString.h"
 
-/*
- * Implement the functions defined in DSString.h. You may add more functions as needed
- * for the project.
- *
- * Note that c-strings don's store an explicit length but use `\0` as the terminator symbol
- * but your class should store its length in a member variable.
- * DDO NOT USE C-STRING FUNCTIONS <string.h> or <cstring>.
- */
-
-/*
- * This file should help you to create a minimal interface for your string class based on
- * a dynamically allocated char array. Note that c-strings use `\0` as a terminator symbol
- * but your class should store its length in a member variable. Do not use c-string functions
- * from <string.h> or <cstring> other than for conversion from a c-string.
-
-     * Make sure you implement the rule-of-three and use proper memory management.
-     * To help you get started, you can implement the following:
-     **/
-
+// default constructor
 DSString::DSString()
     : data{nullptr}, len{0}
 {
 }
-
+/// @brief parameterized constructor that converts char array
+/// @param newString const char*
 DSString::DSString(const char *newString)
     : data{nullptr}, len{0}
 {
@@ -39,7 +22,9 @@ DSString::DSString(const char *newString)
     data[len] = '\0';
 
 } // constructor that converts a cstring
-// you can also provide  DSString(const std::string &); for std::string
+
+/// @brief constructor that converts std::string
+/// @param standString std::string
 DSString::DSString(const std::string &standString)
     : len{0}, data{nullptr}
 {
@@ -56,6 +41,9 @@ DSString::DSString(const std::string &standString)
 }
 
 // Rule of three is needed if dynamic memory allocation is used
+
+/// @brief copy constructor that copies a DSString
+/// @param rhs DSString to be copied
 DSString::DSString(const DSString &rhs)
     : len{rhs.len}, data{nullptr}
 {
@@ -67,10 +55,16 @@ DSString::DSString(const DSString &rhs)
     data[len] = '\0';
 
 } // copy constructor
+
+/// @brief destructor that deletes entire char array from heap
 DSString::~DSString()
 {
     delete[] data;
 } // destructor
+
+/// @brief assignment operator = override that copies DSString and clears old data from heap
+/// @param rhs DSString to copy
+/// @return returns new dsstring
 DSString &DSString::operator=(const DSString &rhs)
 {
     len = rhs.len;
@@ -84,21 +78,24 @@ DSString &DSString::operator=(const DSString &rhs)
     return *this;
 } // assignment operator
 
-// you can also implement the move versions for the big 5 (C+11)
-
+/// @brief length getter
+/// @return size_t len
 size_t DSString::length() const // returns the length of the string
 {
     return len;
 }
 
+/// @brief operator [] overide to retrieve elements of internal char array
+/// @param index size_t of index to return
+/// @return char at given index
 char &DSString::operator[](size_t index)
 {
     return data[index];
 } // returns a reference to the character at the given index
 
-/**
- * Overloaded operator+ which appends the string in the argument to this string
- */
+/// @brief Overloaded operator+ which appends the string in the argument to this string
+/// @param rhs DSString to append
+/// @return new DSString
 DSString DSString::operator+(const DSString &rhs) const
 {
     size_t newLen = len + rhs.len;
@@ -118,10 +115,9 @@ DSString DSString::operator+(const DSString &rhs) const
     // put in left plus right chars
 }
 
-/**
- * Standard relational operators to compare and order your strings.
- * Feel free to add additional.
- **/
+/// @brief == operator overide compares dsstring len and char by char
+/// @param rhs dsstring to compare
+/// @return bool true or false
 bool DSString::operator==(const DSString &rhs) const
 {
     if (len != rhs.len)
@@ -138,6 +134,9 @@ bool DSString::operator==(const DSString &rhs) const
     return true;
 }
 
+/// @brief != overide compares dsstring
+/// @param rhs dsstring to compare
+/// @return returns bool true or false
 bool DSString::operator!=(const DSString &rhs) const
 {
     if (len != rhs.len)
@@ -154,6 +153,9 @@ bool DSString::operator!=(const DSString &rhs) const
     return false;
 }
 
+/// @brief operator != overide compares dsstring with char array
+/// @param rhs const char* to compare
+/// @return bool true or false
 bool DSString::operator!=(const char *rhs) const
 {
     size_t i = 0;
@@ -175,6 +177,9 @@ bool DSString::operator!=(const char *rhs) const
     return false;
 }
 
+/// @brief operator < overide compares dsstring
+/// @param rhs dsstring to compare
+/// @return bool true or false
 bool DSString::operator<(const DSString &rhs) const
 {
     // alphabetical less than
@@ -210,6 +215,8 @@ bool DSString::operator<(const DSString &rhs) const
  * param start - the index of where to start
  * param numChars - the number (count) of characters to copy into
  *    the substring
+ * @param start index
+ * @param numchars total characters to put into substring
  * @return a DSString object containing the requested substring
  **/
 DSString DSString::substring(size_t start, size_t numChars) const
@@ -235,7 +242,7 @@ DSString DSString::substring(size_t start, size_t numChars) const
 
 /**
  * @brief Returns a new string object with all characters in lowercase
- *
+ *  uses ASCII values
  * @return DSString
  */
 DSString DSString::toLower() const // look at the ASCII table for this!
@@ -252,16 +259,19 @@ DSString DSString::toLower() const // look at the ASCII table for this!
 }
 
 /**
+ * converts to c-string,
  * the c_str function returns a pointer to a null-terminated c-string holding the
  * contents of this object. Since data already has a `\0`
  * at the end of the string in DSString so you can just return a pointer to data.
+ * @return char* pointer to this data
  **/
 char *DSString::c_str() const
 {
     return this->data;
 }
 
-// a conversion to std::string would also be nice: string string() const;
+/// @brief converts DSString to std::string
+/// @return std::string copy of this DSString
 std::string DSString::string() const
 {
     std::string s = "";
@@ -279,6 +289,7 @@ std::string DSString::string() const
  * string to the output stream in the first argument. Remember:
  * This operator needs to be implemented outside of the class as
  * a friend because it operates on the stream and not the DSString object.
+ * allows use of << operator for print functionality to ostream
  **/
 std::ostream &operator<<(std::ostream &output, const DSString &rhs)
 {
@@ -289,14 +300,14 @@ std::ostream &operator<<(std::ostream &output, const DSString &rhs)
     return output;
 }
 
-// You are free to add more functionality to the class.  For example,
-// you may want to add a find(...) function that will search for a
-// substring within a string or a function that breaks a string into words.
-// You will need a split or tokenize function.
-
-// TODO: implement find with start index
+/// @brief find function for substrings within this DSString, returns len if nothing found
+/// @param sub substring to search for
+/// @param startIndex index to begin search for, default set to zero but any index may be passed
+/// @return size_t start index substring found at
 size_t DSString::find(DSString sub, size_t startIndex = 0)
 {
+    // error checks to ensure stays in bounds of char array
+    // and avoid looping through array if strings identical
     if (sub == "\0")
     {
         return len;
@@ -311,13 +322,14 @@ size_t DSString::find(DSString sub, size_t startIndex = 0)
     }
     if ((sub.len > len) || (sub.len > (len - startIndex)) || (sub.len == 0))
     {
-        // std::cout << sub << "Not found\n";
         return len;
     }
+    // checks if given start index and begins search there
     if (startIndex > 0)
-    {
+    { // compares each char of data until match is found then starts nested loop to see if the full string matches
         for (size_t i = startIndex; i < len; i++)
         {
+            // break loop if out of bounds imminent
             if ((i + sub.len) > len)
             {
                 break;
@@ -339,7 +351,7 @@ size_t DSString::find(DSString sub, size_t startIndex = 0)
         }
     }
     else
-    {
+    { // compares each char of data until match is found then starts nested loop to see if the full string matches
         for (size_t i = 0; i < len; i++)
         {
             if ((i + sub.len) > len)
@@ -362,40 +374,33 @@ size_t DSString::find(DSString sub, size_t startIndex = 0)
             }
         }
     }
-    // std::cout << sub << "Not found\n";
     return len;
 }
 
-// TODO: improve tokenize function to take multiple delimiters
+/// @brief parses this dsstring up to passed delimiter. on subsequent calls resumes tokenizing at index of last delimiter plus 1
+/// @param delimiter delimiter to cut off new substring at
+/// @return new DSString substring
 DSString DSString::tokenize(DSString delimiter)
 {
     DSString token;
     size_t index;
-    // size_t low;
+    // checks for last known index
     if (tokenIndex > 0)
-    {
+    { // creates substring from last index and begins tokenizing there
         token = this->substring(tokenIndex, len - tokenIndex);
-        //     for (size_t i = 0; i < delimiter.len; i++){
-        //     DSString aChar(std::string(1,delimiter[i]));
-        //     low = token.find(aChar);
-        //     if(low < index){index=low;}
-        // }
         index = token.find(delimiter);
         if (index == len)
         {
             return "\0";
         }
         token = token.substring(0, index);
+        // sets index in memory at 1 index past delimiter
         tokenIndex += index + 1;
         return token;
     }
-    // for (size_t i = 0; i < delimiter.len; i++){
-    //     DSString aChar(std::string(1,delimiter[i]));
-    //     low = find(aChar);
-    //     if(low < index){index=low;}
-    // }
     index = find(delimiter);
     token = this->substring(0, index);
+    // sets index in memory at 1 index past delimiter
     tokenIndex = index + 1;
     return token;
 }
