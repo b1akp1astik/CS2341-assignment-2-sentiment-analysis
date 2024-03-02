@@ -1,6 +1,7 @@
 #include "SentimentClassifier.h"
 
-/// @brief constructor, reads in stop words and saves them to vector
+/// @brief constructor, reads in stop words and saves them to vector, O(n*m*log(n)),
+/// where n is each word, m is length of words, and log(n) is std::sort
 SentimentClassifier::SentimentClassifier()
 {
     std::ifstream in;
@@ -86,7 +87,6 @@ void SentimentClassifier::train(DSString testFile)
     {
         words.at(i).setSentiment();
     }
-    wordChecker(); // testing function delete
 }
 
 /// @brief predicting function, reads external file of sentiment unknown tweets and determines their
@@ -156,10 +156,11 @@ void SentimentClassifier::evaluatePredictions(DSString evalFile, DSString outFil
     }
     float accuracy = correctCounter / tweets.size();
     writeToFileEvaluation(outFile2, accuracy);
-    writeToFileTweetCheck(); // testing function delete
 }
 
-/// @brief function to create a vector of tweets
+/// @brief function to create a vector of tweets, complexity is O(t(k+mk+kc))
+/// where t is the size of fileinput, and k is length of full tweet, m is words in tweet,
+///c is length of tweet substring categories
 void SentimentClassifier::createTweets()
 {
     tweets.clear();
@@ -184,7 +185,8 @@ void SentimentClassifier::createTweetTruths()
     }
 }
 
-/// @brief function that reads in from external file and saves to vector
+/// @brief function that reads in from external file and saves to vector, complexity of O(n*m),
+/// where n is lines of file and m is characters in a line
 /// @param fileName dsstring name of file to read in
 void SentimentClassifier::readFile(DSString fileName)
 {
@@ -306,24 +308,4 @@ void SentimentClassifier::writeToFileTweetCheck()
         }
     }
     out.close();
-}
-
-/// @brief additional testing function that prints words, sentiments, and appearances
-void SentimentClassifier::wordChecker()
-{
-    std::ofstream out;
-
-    out.open("data/words.txt");
-
-    if (!out.is_open())
-    {
-        std::cout << "Error opening file\n";
-    }
-    out << words.size() << " words across " << tweets.size() << " tweets\n";
-    for (size_t i = 0; i < words.size(); i++)
-    {
-        if (words.at(i).getCount() == 1)
-            out << "\"" << words.at(i).getWord() << "\" appeared " << words.at(i).getCount() << " times. Sentiment is: " << words.at(i).getSentiment() << " from " << words.at(i).getGood() << " good tweets and " << words.at(i).getBad() << " bad tweets."
-                << "\n";
-    }
 }

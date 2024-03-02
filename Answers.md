@@ -28,11 +28,11 @@ Replace the following image with your diagram. You can draw it by hand and take 
 
 2. How long did your code take for training and what is the time complexity of your training implementation (Big-Oh notation)? Remember that training includes reading the tweets, breaking it into words, counting, ... Explain why you get this complexity (e.g., what does `N` stand for and how do your data structures/algorithms affect the complexity).
 
-   > Training took 5.7 seconds.
+   > Training took 5.7 seconds. My time complexity is O(tk+t(k+mk+kc)+tmw+wlogw+sw+w), where t is tweets, k is characters in string, w is words vector elements, s is stop words, c is categories within a tweet, and m is tweets words vector elements. This is mostly due to how the tokenizing of my tweets operates in create tweets and how my DSString tokenizer relies on find O(n*m) and substring O(n). It could certainly be improved upon.
 
 3. How long did your code take for classification and what is the time complexity of your classification implementation (Big-Oh notation)? Explain why.
 
-   > Predict took 18.5 seconds.
+   > Predict took 18.5 seconds. My time complexity is O(tk+t(k+mk+kc)+tmw), where t is tweets, k is characters in string, w is words vector elements, s is stop words, c is categories within a tweet, and m is tweets words vector elements. My time complexity is nearly identical to train because it uses the same code, but instead of filling the vector of words it compares with the new tweet objects and doesnt require the additional word vector manipulation since the vector is the same. Clearly with a full vector to search through on each loop it takes much longer, 3 times as long roughly.
 
 4. What accuracy did your algorithm achieve on the provides training and test data? 
 

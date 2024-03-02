@@ -87,7 +87,7 @@ public:
     /// @param size_t of index to start search
     /// @return size_t of index found
     size_t find(DSString, size_t);
-    /// @brief takes dsstring of delimiter and parses string up to that point, resumes at next index on subsequent calls
+    /// @brief dsstring of delimiter and parses string up to that point, resumes at next index on subsequent calls, O(n*m) complexity
     /// @param  DSString for delimiter to search for
     /// @return the new parsed DSString
     DSString tokenize(DSString);

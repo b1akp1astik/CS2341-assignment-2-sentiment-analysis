@@ -50,7 +50,7 @@ public:
     size_t getWordCount() const;
     // tokenizer and parser for organizing data
     void tokenizeTweet(DSString);
-    // word tokenize function
+    // word tokenize function, O(n*m) complexity
     void tokenizeWords();
 };
 

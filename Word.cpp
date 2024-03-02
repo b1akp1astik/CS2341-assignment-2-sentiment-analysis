@@ -2,31 +2,32 @@
 
 // constructors and functions implemented
 
-// default constructor
+/// @brief default constructor O(1) complexity
 Word::Word()
     : theWord{""}, count{0}, sentiment{2}
 {
 }
-// dsstring constructor
+/// @brief dsstring constructor, O(1) complexity
 Word::Word(DSString newWord)
     : count{1}, sentiment{2}
 {
     theWord = newWord;
 }
-// increment ++ prefix overide to add to count
+/// @brief increment ++ prefix overide to add to count, O(1) complexity
 Word &Word::operator++()
 {
     ++count;
     return *this;
 }
-// increment ++ postfix overide to add to count
+/// @brief increment ++ postfix overide to add to count, O(1) complexity
 Word Word::operator++(int)
 {
     Word temp = *this;
     count++;
     return temp;
 }
-// == overide for words
+/// @brief == overide for words, O(n) complexity
+/// where n is length of shortest word being compared
 bool Word::operator==(const Word &rhs) const
 {
     if (theWord == rhs.theWord)
@@ -38,7 +39,8 @@ bool Word::operator==(const Word &rhs) const
         return false;
     }
 }
-// == overide for dsstrings
+/// @brief == overide for dsstrings, O(n) complexity
+/// where n is length of shortest word being compared
 bool Word::operator==(const DSString &rhs) const
 {
     if (theWord == rhs)
@@ -50,7 +52,8 @@ bool Word::operator==(const DSString &rhs) const
         return false;
     }
 }
-// != overide for words
+/// @brief != overide for words, O(n) complexity
+/// where n is length of shortest word being compared
 bool Word::operator!=(const Word &rhs) const
 {
     if (theWord != rhs.theWord)
@@ -62,7 +65,8 @@ bool Word::operator!=(const Word &rhs) const
         return false;
     }
 }
-// != overide for dsstrings
+/// @brief != overide for dsstrings, O(n) complexity
+/// where n is length of shortest word being compared
 bool Word::operator!=(const DSString &rhs) const
 {
     if (theWord != rhs)
@@ -74,7 +78,8 @@ bool Word::operator!=(const DSString &rhs) const
         return false;
     }
 }
-// < overide for words
+/// @brief < overide for words, O(n) complexity
+/// where n is length of shortest word being compared
 bool Word::operator<(const Word &rhs) const
 {
     if (theWord < rhs.theWord)
@@ -86,7 +91,8 @@ bool Word::operator<(const Word &rhs) const
         return false;
     }
 }
-// < overide for dsstrings
+/// @brief < overide for dsstrings, O(n) complexity
+/// where n is length of shortest word being compared
 bool Word::operator<(const DSString &rhs) const
 {
     if (theWord < rhs)
@@ -98,12 +104,12 @@ bool Word::operator<(const DSString &rhs) const
         return false;
     }
 }
-// sets sentiment with passed int
+/// @brief sets sentiment with passed int, O(1) complexity
 void Word::setSentimentAs(int s)
 {
     sentiment = s;
 }
-// function that determines sentiment by comparing wether it was present in more good or bad tweets
+/// @brief function that determines sentiment by comparing wether it was present in more good or bad tweets, O(1) complexity
 void Word::setSentiment()
 {
     if (goodTweets > badTweets)
@@ -115,42 +121,43 @@ void Word::setSentiment()
         sentiment = 0;
     }
 }
-// increment good count
+/// @brief increment good count, O(1) complexity
 void Word::plusGood()
 {
     goodTweets++;
 }
-// increment bad count
+/// @brief increment bad count, O(1) complexity
 void Word::plusBad()
 {
     badTweets++;
 }
-// returns the count variable
+/// @brief returns the count variable, O(1) complexity
 size_t Word::getCount() const
 {
     return count;
 }
-// returns DSString word
+/// @brief returns DSString word, O(1) complexity
 DSString Word::getWord() const
 {
     return theWord;
 }
-// returns sentiment of word
+/// @brief returns sentiment of word, O(1) complexity
 int Word::getSentiment() const
 {
     return sentiment;
 }
-// returns good count
+/// @brief returns good count, O(1) complexity
 size_t Word::getGood() const
 {
     return goodTweets;
 }
-// returns bad count
+/// @brief returns bad count, O(1) complexity
 size_t Word::getBad() const
 {
     return badTweets;
 }
-// print function used for testing
+/// @brief print function used for testing, O(n) complexity
+/// where n is length of word being printed
 void Word::print() const
 {
     std::cout << theWord << " appeared " << count << " times. Sentiment is: " << sentiment << "\n";

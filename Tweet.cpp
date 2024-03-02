@@ -1,12 +1,13 @@
 #include "Tweet.h"
 
 // instructors and functions implemented
-// default constructor
+/// @brief default constructor, O(1) complexity
 Tweet::Tweet()
     : tweetData{""}, sentiment{""}, id{""}, date{""}, query{""}, user{""}, theTweet{""}
 {
 }
-// constructor that takes a dsstring of tweet and parses out the data into different variables
+/// @brief constructor that takes a dsstring of tweet and parses out the data into different variables, O(n*m) complexity
+// where n*m is the complexity of tokenize and tokenize tweet 2(n*m) = O(n*m)
 Tweet::Tweet(DSString aTweet)
 {
     tweetData = aTweet;
@@ -22,7 +23,7 @@ Tweet::Tweet(DSString aTweet)
     }
 }
 
-// == overide that compares tweet ids to confirm if same tweet
+/// @brief == overide that compares tweet ids to confirm if same tweet,  O(1) complexity
 bool Tweet::operator==(const Tweet &rhs) const
 {
     if (id == rhs.id)
@@ -34,7 +35,7 @@ bool Tweet::operator==(const Tweet &rhs) const
         return false;
     }
 }
-// != overide that compares tweet ids
+/// @brief != overide that compares tweet ids, O(1) complexity
 bool Tweet::operator!=(const Tweet &rhs) const
 {
     if (id != rhs.id)
@@ -46,7 +47,7 @@ bool Tweet::operator!=(const Tweet &rhs) const
         return false;
     }
 }
-// < overide that compares tweet ids
+/// @brief < overide that compares tweet ids, O(1) complexity
 bool Tweet::operator<(const Tweet &rhs) const
 {
     if (id < rhs.id)
@@ -58,22 +59,22 @@ bool Tweet::operator<(const Tweet &rhs) const
         return false;
     }
 }
-// setter for vriable tweetdata
+/// @brief setter for vriable tweetdata, O(1) complexity
 void Tweet::setTweetData(DSString aTweet)
 {
     tweetData = aTweet;
 }
-// setter for tweet sentiment
+/// @brief setter for tweet sentiment, O(1) complexity
 void Tweet::setSentiment(DSString theSentiment)
 {
     sentiment = theSentiment;
 }
-// returns sentiment
+/// @brief returns sentiment, O(1) complexity
 DSString Tweet::getSentiment() const
 {
     return sentiment;
 }
-// checks if sentiment is good
+/// @brief checks if sentiment is good, O(1) complexity
 bool Tweet::isGood() const
 {
     if (getSentiment() == "4")
@@ -85,28 +86,29 @@ bool Tweet::isGood() const
         return false;
     }
 }
-// returns tweet id
+/// @brief returns tweet id, O(1) complexity
 DSString Tweet::getID() const
 {
     return id;
 }
-// returns tweet text
+/// @brief returns tweet text, O(1) complexity
 DSString Tweet::getTheTweet() const
 {
     return theTweet;
 }
-// returns word from word vector at passed index
+/// @brief returns word from word vector at passed index, O(1) complexity
 DSString Tweet::getWordAt(size_t index)
 {
     return words.at(index);
 }
-// returns size of word vector
+/// @brief returns size of word vector, O(1) complexity
 size_t Tweet::getWordCount() const
 {
     return words.size();
 }
 
-// parses out tweet data using DSString tokenize function into individual categories
+/// @brief parses out tweet data using DSString tokenize function into individual categories, O(n*m) complexity
+/// where n*m is complexity of tokenize function 
 void Tweet::tokenizeTweet(DSString aTweet)
 {
 
@@ -130,7 +132,8 @@ void Tweet::tokenizeTweet(DSString aTweet)
 
     theTweet = aTweet.tokenize("\0");
 }
-// breaks tweet text into a vector of words, sets to lowercase, and removes any special characters
+/// @brief breaks tweet text into a vector of words, sets to lowercase, and removes any special characters, O(n + w^2*m) complexity,
+/// where n is length of tweet in first loop and w is length of words vector for loop with find and m is the length of each word for stem
 void Tweet::tokenizeWords()
 {
 

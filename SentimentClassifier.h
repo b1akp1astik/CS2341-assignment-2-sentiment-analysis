@@ -43,8 +43,6 @@ public:
     void writeToFileEvaluation(DSString, float);
     // testing function that prints tweets and their words with my predictions and the truths
     void writeToFileTweetCheck();
-    // testing function that prints each word in word vector and their sentiments and counts
-    void wordChecker();
 };
 
 #endif
