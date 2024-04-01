@@ -8,7 +8,7 @@ Used free extension: [ ] 24 hrs or [ ] 48 hrs
 
 [X] Early submission (48 hrs)
 
-[X] Bonus work. Describe: accuracy percentage of 69.1%
+[X] Bonus work. Describe: accuracy percentage of 72.4%
 
 Place [x] for what applies.
 
@@ -28,15 +28,15 @@ Replace the following image with your diagram. You can draw it by hand and take 
 
 2. How long did your code take for training and what is the time complexity of your training implementation (Big-Oh notation)? Remember that training includes reading the tweets, breaking it into words, counting, ... Explain why you get this complexity (e.g., what does `N` stand for and how do your data structures/algorithms affect the complexity).
 
-   > Training took 5.7 seconds. My time complexity is O(tk+t(k+mk+kc)+tmw+wlogw+sw+w), where t is tweets, k is characters in string, w is words vector elements, s is stop words, c is categories within a tweet, and m is tweets words vector elements. This is mostly due to how the tokenizing of my tweets operates in create tweets and how my DSString tokenizer relies on find O(n*m) and substring O(n). It could certainly be improved upon.
+   > Training took 5.7 seconds. My time complexity is O(tk+t(k+mk+kc)+tmw+wlogw+sw+w) = O(tk+tk+tkm+tkc+wtm+wlogw+ws+w) = O(tk(2+m+c)+w(tm+logw+s+1)) = O(tk(m+c)+w(tm+logw+s)), where t is tweets, k is characters in string, w is words vector elements, s is stop words, c is categories within a tweet, and m is tweets words vector elements. This is mostly due to how the tokenizing of my tweets operates in create tweets and how my DSString tokenizer relies on find O(n*m) and substring O(n). It could certainly be improved upon.
 
 3. How long did your code take for classification and what is the time complexity of your classification implementation (Big-Oh notation)? Explain why.
 
-   > Predict took 18.5 seconds. My time complexity is O(tk+t(k+mk+kc)+tmw), where t is tweets, k is characters in string, w is words vector elements, s is stop words, c is categories within a tweet, and m is tweets words vector elements. My time complexity is nearly identical to train because it uses the same code, but instead of filling the vector of words it compares with the new tweet objects and doesnt require the additional word vector manipulation since the vector is the same. Clearly with a full vector to search through on each loop it takes much longer, 3 times as long roughly.
+   > Predict took 18.5 seconds. My time complexity is O(tk+t(k+mk+kc)+tmw) = O(2tk+tkm+tkc+tmw) = O(t(k+km+kc+mw)) = O(t(k(m+c)+mw)), where t is tweets, k is characters in string, w is words vector elements, c is categories within a tweet, and m is tweets words vector elements. My time complexity is nearly identical to train because it uses the same code, but instead of filling the vector of words it compares with the new tweet objects and doesnt require the additional word vector manipulation since the vector is the same. Clearly with a full vector to search through on each loop it takes much longer, 3 times as long roughly.
 
 4. What accuracy did your algorithm achieve on the provides training and test data? 
 
-   > My accuracy: 69.1%
+   > My accuracy: 72.4%
 
    The TA will run your code on Linux and that accuracy value will be used to determine your grade.
 
@@ -47,7 +47,7 @@ Replace the following image with your diagram. You can draw it by hand and take 
 6. How do you know that you use proper memory management? I.e., how do you know that you do not have
    a memory leak?
 
-   > I ran my code through Valgrind and it shows no leaks or memory issues both with the DSString test program and the actual sentiment classifier program.
+   > I ran my code through Valgrind and it shows no leaks or memory issues both with the DSString test program and the actual sentiment classifier program. I also provided every new operator with a corresponding delete.
 
 6. What was the most challenging part of the assignment?
 

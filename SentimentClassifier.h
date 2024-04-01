@@ -1,7 +1,6 @@
 #ifndef SENTIMENTCLASSIFIER_H
 #define SENTIMENTCLASSIFIER_H
 
-#include <iostream>
 #include <vector>
 #include <algorithm>
 #include <fstream>

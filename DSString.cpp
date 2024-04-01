@@ -5,6 +5,8 @@
 DSString::DSString()
     : data{nullptr}, len{0}
 {
+    data = new char[len+1];
+    data[len] = '\0';
 }
 /// @brief parameterized constructor that converts char array O(n) complexity
 /// O(n) complexity where n is length of newString with 2 n loops O(2n) = O(n)
@@ -12,6 +14,10 @@ DSString::DSString()
 DSString::DSString(const char *newString)
     : data{nullptr}, len{0}
 {
+    if(newString == nullptr){
+        DSString();
+        return;
+        }
     while (newString[len] != '\0')
     {
         len++;
@@ -24,6 +30,15 @@ DSString::DSString(const char *newString)
     data[len] = '\0';
 
 } // constructor that converts a cstring
+
+DSString::DSString(const char letter)
+    : data{nullptr}, len{1}
+{
+    data = new char[len+1];
+    data[0] = letter;
+    data[len] = '\0';
+
+} // constructor that converts a char
 
 /// @brief constructor that converts std::string O(n) complexity
 /// O(n) complexity where n is length of standString with 2 n loops O(2n) = O(n)
@@ -123,6 +138,13 @@ DSString DSString::operator+(const DSString &rhs) const
     // new DSString with full length
     // put in left plus right chars
 }
+
+DSString& DSString::operator+=(const DSString &rhs){
+    this->operator=(this->operator+(rhs));
+    return *this;
+
+}
+
 
 /// @brief == operator overide compares dsstring len and char by char O(n) complexity
 /// O(n) complexity where n is length of shorter string in loop
@@ -268,6 +290,18 @@ DSString DSString::toLower() const // look at the ASCII table for this!
         }
     }
     return lowerCase;
+}
+
+DSString DSString::stripRepeatChars() const
+{
+    DSString stripped(data[0]);
+    for (size_t i = 1; i < len; i++)
+    {
+        if(data[i] != data[i-1]){
+            stripped+=data[i];
+        }
+    }
+    return stripped;
 }
 
 /**

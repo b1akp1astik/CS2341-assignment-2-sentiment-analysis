@@ -21,6 +21,7 @@ private:
 public:
     DSString();                    // default constructor
     DSString(const char *);        // constructor that converts a cstring
+    DSString(const char);          // constructor that converts a char
     DSString(const std::string &); // constructor that converts std::string
 
     // Rule of three is needed if dynamic memory allocation is used
@@ -36,6 +37,8 @@ public:
      * Overloaded operator+ which appends the string in the argument to this string
      */
     DSString operator+(const DSString &) const;
+
+    DSString& operator+=(const DSString &);
 
     // operator == overide for comparison
     bool operator==(const DSString &) const;
@@ -63,6 +66,8 @@ public:
      * @return DSString
      */
     DSString toLower() const;
+
+    DSString stripRepeatChars() const;
 
     /**
      * the c_str function returns a pointer a null-terminated c-string holding the

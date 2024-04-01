@@ -139,6 +139,7 @@ void Tweet::tokenizeWords()
 
     DSString text = theTweet;
     text = text.toLower();
+    text = text.stripRepeatChars();
     size_t start;
     size_t stop;
 
@@ -157,12 +158,14 @@ void Tweet::tokenizeWords()
             { // dsstring up to the '
                 DSString temp = text.substring(start, stop);
                 i++;
+                start = i;
+                stop = 0;
                 while (text[i] > 96 && text[i] < 123)
                 {
                     i++;
                     stop++;
                 } // concatenates the rest of the word post ' on to temp dsstring and adds to word vector
-                words.push_back(temp + text.substring(start, stop));
+                words.push_back(temp += text.substring(start, stop));
             }
             else
             { // creates substring from the start and stop point of the non special characters and adds to word vector
@@ -170,6 +173,19 @@ void Tweet::tokenizeWords()
             }
         }
     }
+    size_t counter = words.size();
+    for (size_t i = 1; i < counter; i++){
+        DSString phrase = words.at(i-1) + " ";
+        phrase += words.at(i);
+        words.push_back(phrase);
+        // DSString phrase = words.at(i-1);
+        // for(size_t j = i; j < counter; j++){
+        //     phrase += " ";
+        //     phrase += words.at(j);
+        //     words.push_back(phrase);
+        // }
+        }
+
     // iterator loop that stems trims and removes any duplicate words in vector of tweets words
     for (auto it = words.begin(); it != words.end();)
     {

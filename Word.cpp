@@ -112,13 +112,13 @@ void Word::setSentimentAs(int s)
 /// @brief function that determines sentiment by comparing wether it was present in more good or bad tweets, O(1) complexity
 void Word::setSentiment()
 {
-    if (goodTweets > badTweets)
+    if (goodTweets < badTweets)
     {
-        sentiment = 4;
+        sentiment = 0;
     }
     else
     {
-        sentiment = 0;
+        sentiment = 4;
     }
 }
 /// @brief increment good count, O(1) complexity
